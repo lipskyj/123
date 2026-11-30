@@ -1,0 +1,15 @@
+{
+  "_about": "What the kit publishes. 'evidence' names which of the game's ideas (straight, blocks, reflect, moves, returns) the event could support. The kit never awards an idea: the core game's deed logic decides.",
+  "EVT_MIRROR_LIT":        { "meaning": "Sunlight now reaches the mirror.",                    "evidence": ["moves","blocks"] },
+  "EVT_MIRROR_SHADED":     { "meaning": "The mountain now blocks the sun from the mirror; no light to return.", "evidence": ["moves","blocks","returns"] },
+  "EVT_SPOT_MOVED":        { "meaning": "The reflected light now lands on something else.",    "evidence": ["reflect"] },
+  "EVT_BEAM_BLOCKED":      { "meaning": "Something that moves cut the beam.",                   "evidence": ["straight","blocks"] },
+  "EVT_LIGHT_ON_TARGET":   { "meaning": "Reflected light arrived on a target.",                 "evidence": ["reflect"] },
+  "EVT_LIGHT_OFF_TARGET":  { "meaning": "Reflected light left a target.",                       "evidence": [] },
+  "EVT_DAZZLED":           { "meaning": "A beam landed on someone bothered by light (mischief).","evidence": ["reflect","straight"] },
+  "EVT_ICE_MELTING":       { "meaning": "Sustained light started melting ice.",                 "evidence": [] },
+  "EVT_ICE_MELTED":        { "meaning": "The ice is gone.",                                     "evidence": [] },
+  "EVT_CREATURE_STATE":    { "meaning": "A creature changed state (state machine).",            "evidence": [] },
+  "EVT_ACTOR_CHOICE":      { "meaning": "A villager or bird chose a new action (utility).",     "evidence": [] },
+  "EVT_NEW_DAY":           { "meaning": "The day restarted; seeded randomness reset.",           "evidence": [] }
+}

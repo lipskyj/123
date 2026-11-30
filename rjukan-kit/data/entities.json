@@ -1,0 +1,253 @@
+{
+ "_about": "Side view of the valley, x south to north, y height (rough metres, not to scale). Everything that makes an object unique lives here.",
+ "sun": {
+  "_about": "Approximate sun for 20 January at 59.9 N: noon altitude about 9.9 degrees, light roughly 9:20 to 15:50. A side view only uses the altitude.",
+  "noonAltitude": 9.9,
+  "sunrise": 9.33,
+  "sunset": 15.85
+ },
+ "terrain": {
+  "id": "terrain",
+  "tags": [
+   "opaque"
+  ],
+  "polyline": [
+   [
+    0,
+    300
+   ],
+   [
+    110,
+    290
+   ],
+   [
+    200,
+    170
+   ],
+   [
+    260,
+    40
+   ],
+   [
+    560,
+    40
+   ],
+   [
+    640,
+    170
+   ],
+   [
+    720,
+    260
+   ],
+   [
+    800,
+    330
+   ]
+  ],
+  "groundFrom": 260,
+  "groundTo": 560
+ },
+ "mirrors": [
+  {
+   "id": "mirrorA",
+   "name": "The big mirror on the north slope",
+   "pos": [
+    680,
+    240
+   ],
+   "normalDeg": 194.3,
+   "clean": 1,
+   "tags": [
+    "reflective",
+    "mirror"
+   ]
+  }
+ ],
+ "things": [
+  {
+   "id": "square",
+   "name": "The town square",
+   "tags": [
+    "ground",
+    "target"
+   ],
+   "segment": [
+    [
+     380,
+     41
+    ],
+    [
+     470,
+     41
+    ]
+   ]
+  },
+  {
+   "id": "rink",
+   "name": "The ice rink",
+   "tags": [
+    "ground",
+    "reflective",
+    "hasIce",
+    "target"
+   ],
+   "segment": [
+    [
+     318,
+     41
+    ],
+    [
+     352,
+     41
+    ]
+   ]
+  },
+  {
+   "id": "snowman",
+   "name": "The snowman",
+   "tags": [
+    "opaque",
+    "hasIce",
+    "target"
+   ],
+   "box": [
+    [
+     388,
+     41
+    ],
+    [
+     398,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "house",
+   "name": "The neighbour's house",
+   "tags": [
+    "opaque"
+   ],
+   "box": [
+    [
+     268,
+     40
+    ],
+    [
+     308,
+     100
+    ]
+   ]
+  },
+  {
+   "id": "neighbour",
+   "name": "The neighbour's window",
+   "tags": [
+    "botheredByLight",
+    "target"
+   ],
+   "segment": [
+    [
+     308.5,
+     46
+    ],
+    [
+     308.5,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "cart",
+   "name": "The carter's cart",
+   "tags": [
+    "opaque",
+    "mobile"
+   ],
+   "size": [
+    30,
+    22
+   ],
+   "path": [
+    365,
+    600
+   ],
+   "speed": 18,
+   "startX": 560
+  }
+ ],
+ "creatures": [
+  {
+   "id": "cat",
+   "name": "The village cat",
+   "kind": "cat",
+   "mechanism": "stateMachine",
+   "x": 470,
+   "speed": 55,
+   "seeRadius": 160,
+   "machine": {
+    "initial": "sleeping",
+    "states": {
+     "sleeping": {
+      "on": {
+       "spotNear": "chasing"
+      }
+     },
+     "chasing": {
+      "on": {
+       "spotGone": "searching"
+      }
+     },
+     "searching": {
+      "on": {
+       "spotNear": "chasing"
+      },
+      "after": {
+       "seconds": 10,
+       "to": "sleeping"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "pigeon1",
+   "name": "Pigeon",
+   "kind": "pigeon",
+   "mechanism": "utility",
+   "x": 500,
+   "speed": 30,
+   "traits": {
+    "warmth": 85,
+    "curiosity": 30,
+    "randomness": 20
+   }
+  },
+  {
+   "id": "pigeon2",
+   "name": "Pigeon",
+   "kind": "pigeon",
+   "mechanism": "utility",
+   "x": 520,
+   "speed": 30,
+   "traits": {
+    "warmth": 50,
+    "curiosity": 75,
+    "randomness": 40
+   }
+  },
+  {
+   "id": "pigeon3",
+   "name": "Pigeon",
+   "kind": "pigeon",
+   "mechanism": "utility",
+   "x": 540,
+   "speed": 30,
+   "traits": {
+    "warmth": 30,
+    "curiosity": 55,
+    "randomness": 60
+   }
+  }
+ ]
+}

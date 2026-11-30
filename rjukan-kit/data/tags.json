@@ -1,0 +1,11 @@
+{
+  "_about": "Generic rules on tags. Adding an object = giving it tags; these rules already work with it.",
+  "opaque":          { "rule": "Blocks light and casts shadow.", "blocks": true },
+  "reflective":      { "rule": "Sends arriving light on at the same angle (one further bounce).", "blocks": true },
+  "ground":          { "rule": "A lit patch here can be seen, chased and warmed in." },
+  "target":          { "rule": "Publishes light-on / light-off events for goals and the teacher log." },
+  "hasIce":          { "rule": "Melts slowly under sustained light, never at once.", "meltAfterSeconds": 3, "meltPerSecond": 0.05 },
+  "botheredByLight": { "rule": "Reacts when a beam lands on it (mischief, never punished).", "dazzleSeconds": 4 },
+  "seeksWarmth":     { "rule": "Moves toward lit patches; how strongly depends on the warmth trait." },
+  "mobile":          { "rule": "Moves on its own; when it cuts a beam, a blocked event is published." }
+}

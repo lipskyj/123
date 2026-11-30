@@ -1,0 +1,13 @@
+{
+  "_about": "Utility factors, one row per factor. Points are added or subtracted; a trait scales its row by trait/50 (50 = neutral). Teaching voices never use this with randomness.",
+  "decideEverySeconds": 2,
+  "rows": [
+    { "id": "F01", "who": ["pigeon"], "action": "goToPatch", "sensor": "patchExists",   "sign": "+", "points": 40, "trait": "warmth" },
+    { "id": "F02", "who": ["pigeon"], "action": "goToPatch", "sensor": "coldHere",      "sign": "+", "points": 10, "trait": "warmth" },
+    { "id": "F03", "who": ["pigeon"], "action": "goToPatch", "sensor": "patchDistance10","sign": "-", "points": 1 },
+    { "id": "F04", "who": ["pigeon"], "action": "goToPatch", "sensor": "noPatch",       "sign": "-", "points": 100 },
+    { "id": "F05", "who": ["pigeon"], "action": "stayPut",   "sensor": "always",        "sign": "+", "points": 25 },
+    { "id": "F06", "who": ["pigeon"], "action": "wander",    "sensor": "always",        "sign": "+", "points": 18, "trait": "curiosity" },
+    { "id": "F07", "who": ["pigeon"], "action": "wander",    "sensor": "coldHere",      "sign": "-", "points": 8,  "trait": "warmth" }
+  ]
+}
