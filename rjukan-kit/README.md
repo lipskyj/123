@@ -14,7 +14,7 @@ Plain ES modules, no dependencies, no build step. Nothing imports three.js.
 ## Try it
 ```
 cd rjukan-kit && python3 -m http.server 8731     # then open http://localhost:8731/demo.html
-node --test test/kit.test.mjs                     # 14 tests
+node --test test/kit.test.mjs                     # 17 tests
 ```
 
 ## Files
@@ -38,7 +38,9 @@ node --test test/kit.test.mjs                     # 14 tests
 2. Events, never calls between systems. Published only when something changes.
 3. Evidence, never credit. Events say which idea they could support; the core decides what she learned.
 4. Randomness only for the town and creatures, seeded per day. Nothing that teaches is random.
-5. Honest physics: equal angles, straight lines, blocking; ice melts slowly and only under sustained light.
+5. Honest physics: equal angles, straight lines, blocking; each surface reflects as much as its data says (mirror
+   about 0.9, smooth ice about 0.08); ice melts slowly and only under sustained light.
+6. Help is recorded honestly: her own tries, hinted ones and demonstrations are kept apart; one try is one record.
 
 The side view is a simplification: only the sun's altitude matters in it, and the sun curve for 20 January is
 approximate (noon about 9.9 degrees at 59.9 N).

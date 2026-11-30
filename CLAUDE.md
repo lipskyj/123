@@ -16,6 +16,7 @@ telling the user to run slash commands. Explain things in plain language.
   - `audio.js` — procedural Web Audio music and SFX (no audio files)
 - `index.html` (root) — "Helios Breach", a single-file WebGL arena shooter (exported from a Claude artifact; ~2.2 MB, self-contained). Served at the GitHub Pages root.
 - `problem-solver/index.html` — older "Educational Problem Solver" React demo (moved from root), unrelated.
+- `rjukan-kit/` — the Rjukan light game's "playground kit": data-driven toys (cat, snowman, ice rink, neighbour, pigeons, cart) on one light-rule contract with events. Plain ES modules; `node --test test/kit.test.mjs`; demo at `rjukan-kit/demo.html`. Merged into the real game (`C:\Dev\rjukan-light`, on Jonatan's PC) by the builder per `rjukan-kit/MERGE.md`, between rounds only.
 
 ## How to run
 Serve the repo statically, e.g. `python3 -m http.server 8000`, then open
@@ -52,7 +53,7 @@ Serve the repo statically, e.g. `python3 -m http.server 8000`, then open
 ## Lessons
 <!-- One line each: what went wrong / what to always do. Newest at the bottom. -->
 - In the cloud container, headless Chromium loads the game with no console errors, but `page.screenshot` hangs (software WebGL + 32 MB splat), even with rAF frozen. Check load + console errors there and report "visuals not verified"; real visual checks need a GPU machine or the user's phone.
-- The Rjukan game (protagonist Ingrid, a light/optics open-world sandbox built in the "Astra" Three.js environment) lives outside this repo; design notes so far are chat-only. The cave game's phone calls, POI data model, notebook and debrief are the pieces meant to transfer to it.
+- The Rjukan game (protagonist Ingrid, a light/optics open-world sandbox) lives outside this repo, on Jonatan's PC; only `rjukan-kit/` is here. The published preview ("השמש של ריוקן") is compiled output: never edit it, build standalone and merge into the source. The cave game's phone calls, POI data model, notebook and debrief are the pieces meant to transfer to it.
 - GPT images in the cloud: `claude-setup/codex-imagegen/` (Codex CLI + device login, team ChatGPT plan). Each session needs a fresh `codex login --device-auth`; hand the user the code. The Rjukan builder orders pictures through `ASSET-REQUESTS.md` in the game's Drive folder.
 - The Google Drive connector can create files but cannot edit, rename or trash existing ones (OAuth scope). To "mark a batch done", upload the updated file under a new name (e.g. `ASSET-REQUESTS.batch4-done.md`) and tell the user to replace the original. Batch 4 (19 pictures) was made this way on 2026-11-29 in ~25 min, 3 in parallel, all with real alpha.
 - The Rjukan build plan lives in the Drive folder with `round6-brief.md` and `open-world-completion-plan.md` (rounds 5–9, refused ideas, decisions). Read it before proposing design: on 2026-11-30 the first bible draft contradicted it (first-person camera, new characters, a late-October day were already refused; the light model was already planned as round 5b). Design docs go in as drafts in that folder; game code is only touched between rounds.

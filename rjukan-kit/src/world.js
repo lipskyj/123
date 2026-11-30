@@ -19,11 +19,14 @@ export function createWorld({ data, light, day = 1, hour = 12.6, bus = createBus
   const flags = createFlags(bus);
   const floor = [E.terrain.groundFrom + 2, E.terrain.groundTo - 2];
   const W = { t: 0, day, hour, alt: sunAltitude(hour, E.sun), attempts: [], result: null };
-  W.mirrors = E.mirrors.map((m) => ({ id: m.id, name: m.name, pos: P(m.pos), normalDeg: m.normalDeg, normal: fromDeg(m.normalDeg), clean: m.clean ?? 1, tags: m.tags }));
+  W.mirrors = E.mirrors.map((m) => ({ id: m.id, name: m.name, pos: P(m.pos), normalDeg: m.normalDeg, normal: fromDeg(m.normalDeg), clean: m.clean ?? 1, reflectance: m.reflectance ?? 0.9, tags: m.tags }));
   W.things = E.things.map((t) => ({ ...t, ice: has(t, 'hasIce') ? 1 : null, sustained: 0, melting: false, melted: false, x: t.startX, dir: -1, running: true }));
   W.creatures = E.creatures.map((c, i) => ({ ...c, i, def: c.machine || null, machine: c.mechanism === 'stateMachine' ? createMachine(c.machine) : null, action: c.mechanism === 'utility' ? 'stayPut' : null, nextDecide: 0.3 * i, targetX: c.x }));
   let rng = makeRng(seedFor(day, 'town'));
   let dirty = true, pendingCause = null, lastChange = null;
+  // Who moved things: 'player' (her own try), 'shown' (a "show me" demonstration), 'clock', 'world'.
+  // An attempt is recorded only on commitAttempt() (slider released, button pressed), never per drag step.
+  const HELP = { player: 'alone', hinted: 'hinted', shown: 'shown' };
 
   const pay = (extra) => (code) => ({ t: +W.t.toFixed(2), hour: +W.hour.toFixed(2), evidence: EV[code]?.evidence || [], ...extra });
   const emit = (code, extra = {}) => bus.emit(code, pay(extra)(code));
@@ -35,13 +38,13 @@ export function createWorld({ data, light, day = 1, hour = 12.6, bus = createBus
       const a = pl[i], b = pl[i + 1], isFloor = a.y === b.y && a.y <= 41;
       segs.push({ a, b, owner: 'terrain', tags: isFloor ? ['opaque', 'ground'] : ['opaque'] });
     }
-    const box = (owner, tags, x0, y0, x1, y1) => {
+    const box = (owner, tags, x0, y0, x1, y1, reflectance) => {
       const c = [P([x0, y0]), P([x1, y0]), P([x1, y1]), P([x0, y1])];
-      for (let i = 0; i < 4; i++) segs.push({ a: c[i], b: c[(i + 1) % 4], owner, tags });
+      for (let i = 0; i < 4; i++) segs.push({ a: c[i], b: c[(i + 1) % 4], owner, tags, reflectance });
     };
     for (const t of W.things) {
-      if (t.segment) segs.push({ a: P(t.segment[0]), b: P(t.segment[1]), owner: t.id, tags: t.tags });
-      else if (t.box) box(t.id, t.tags, t.box[0][0], t.box[0][1], t.box[1][0], t.box[1][1]);
+      if (t.segment) segs.push({ a: P(t.segment[0]), b: P(t.segment[1]), owner: t.id, tags: t.tags, reflectance: t.reflectance });
+      else if (t.box) box(t.id, t.tags, t.box[0][0], t.box[0][1], t.box[1][0], t.box[1][1], t.reflectance);
       else if (t.size) box(t.id, t.tags, t.x - t.size[0] / 2, 41, t.x + t.size[0] / 2, 41 + t.size[1]);
     }
     return segs;
@@ -67,11 +70,6 @@ export function createWorld({ data, light, day = 1, hour = 12.6, bus = createBus
         if (lit && was === false) t.dazzledUntil = W.t + (T.botheredByLight.dazzleSeconds || 4);
       }
     }
-    if (lastChange && cause === 'player') {
-      const b = W.result.beams[0];
-      W.attempts.push({ t: +W.t.toFixed(2), hour: +W.hour.toFixed(2), ...lastChange, mirrorDeg: W.mirrors[0].normalDeg, lightLandsOn: b.hits.length ? b.hits[b.hits.length - 1].id : 'nothing' });
-    }
-    lastChange = null;
   }
 
   function stepIce(dt) {
@@ -136,8 +134,16 @@ export function createWorld({ data, light, day = 1, hour = 12.6, bus = createBus
   const api = {
     bus, W,
     get light() { return W.result; },
-    setHour(h, cause = 'clock') { W.hour = h; W.alt = sunAltitude(h, E.sun); dirty = true; pendingCause = cause; if (cause === 'player') lastChange = { what: 'hour', value: +h.toFixed(2) }; },
-    setMirrorDeg(id, deg, cause = 'player') { const m = W.mirrors.find((x) => x.id === id); m.normalDeg = deg; m.normal = fromDeg(deg); dirty = true; pendingCause = cause; if (cause === 'player') lastChange = { what: 'mirror', value: +deg.toFixed(1) }; },
+    setHour(h, cause = 'clock') { W.hour = h; W.alt = sunAltitude(h, E.sun); dirty = true; pendingCause = cause; if (HELP[cause]) lastChange = { what: 'hour', value: +h.toFixed(2), help: HELP[cause] }; },
+    setMirrorDeg(id, deg, cause = 'player') { const m = W.mirrors.find((x) => x.id === id); m.normalDeg = deg; m.normal = fromDeg(deg); dirty = true; pendingCause = cause; if (HELP[cause]) lastChange = { what: 'mirror', value: +deg.toFixed(1), help: HELP[cause] }; },
+    // One attempt per committed try: call on slider release or a button press.
+    commitAttempt() {
+      if (dirty) recompute();
+      if (!lastChange) return null;
+      const b = W.result.beams[0];
+      const a = { t: +W.t.toFixed(2), hour: +W.hour.toFixed(2), ...lastChange, mirrorDeg: +W.mirrors[0].normalDeg.toFixed(1), lightLandsOn: b.hits.length ? b.hits[b.hits.length - 1].id : 'nothing' };
+      W.attempts.push(a); lastChange = null; return a;
+    },
     setCart(running, x) { const c = W.things.find((t) => t.size); c.running = running; if (x !== undefined) c.x = x; dirty = true; },
     // Mirror angle that sends the current sunlight to a point (a "show me" helper for hints and tests).
     normalToHit(id, pt) { const m = W.mirrors.find((x) => x.id === id); const r = norm(sub(pt, m.pos)); const d = fromDeg(-W.alt); return (toDeg(norm(sub(r, d))) + 360) % 360; },

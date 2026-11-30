@@ -10,7 +10,7 @@ const dir = fileURLToPath(new URL('../data/', import.meta.url));
 const j = (f) => JSON.parse(fs.readFileSync(dir + f, 'utf8'));
 const data = () => ({ entities: j('entities.json'), tags: j('tags.json'), factors: j('factors.json'), events: j('events.json') });
 const kit = (opts) => { const k = createKit(data(), opts); k.setCart(false, 600); k.step(0.01); return k; };
-const aim = (k, pt) => { k.setMirrorDeg('mirrorA', k.normalToHit('mirrorA', pt)); k.step(0.01); };
+const aim = (k, pt, cause = 'player') => { k.setMirrorDeg('mirrorA', k.normalToHit('mirrorA', pt), cause); k.step(0.01); k.commitAttempt(); };
 const codes = (k, from = 0) => k.bus.log.slice(from).map((e) => e.code);
 const lastHit = (k) => { const h = k.light.beams[0].hits; return h.length ? h[h.length - 1].id : 'nothing'; };
 
@@ -136,6 +136,32 @@ test('player changes are recorded as attempts for the teacher log', () => {
   const a = k.W.attempts.at(-1);
   assert.equal(a.what, 'mirror');
   assert.equal(a.lightLandsOn, 'neighbour');
+});
+
+test('a show-me aim is logged as shown, never as her own try', () => {
+  const k = kit();
+  const n0 = k.bus.log.length;
+  aim(k, { x: 398, y: 55 }, 'shown');
+  const ev = k.bus.log.slice(n0);
+  assert.ok(ev.length > 0);
+  assert.ok(ev.every((e) => e.cause !== 'player'));
+  assert.equal(k.W.attempts.at(-1).help, 'shown');
+});
+
+test('one slider drag is one attempt, not one per step', () => {
+  const k = kit();
+  for (let i = 0; i < 50; i++) { k.setMirrorDeg('mirrorA', 185 + i * 0.2, 'player'); k.step(0.016); }
+  k.commitAttempt();
+  assert.equal(k.W.attempts.length, 1);
+  assert.equal(k.W.attempts[0].help, 'alone');
+});
+
+test('ice returns only a little light: the bounce is weak but still reaches the window', () => {
+  const k = kit();
+  aim(k, { x: 335, y: 41 });
+  const hits = k.light.beams[0].hits;
+  assert.ok(hits[1].intensity < 0.1 && hits[1].intensity > 0);
+  assert.ok(hits[0].intensity > 0.8);
 });
 
 test('the light adapter refuses a rule that breaks the contract', () => {

@@ -22,18 +22,26 @@ so names below are the 23 November conventions (`W`, `W.tick`, `W.setBeam`, `gai
    snowman and the rink (hasIce), then the neighbour's window (botheredByLight; `props3/window-lit`), then the pigeons
    (utility), then the cart as a moving blocker (`props2/carter-cart-*`). Drawing stays in the game; the kit only
    gives positions and states.
-4. **The bridge to the core.** In `day.js`, subscribe to the kit's bus. The core decides credit: for example, the
-   existing deed logic may treat `EVT_BEAM_BLOCKED` caused by the cart while she watched as one of the deeds for
-   `gain('blocks')`, and `EVT_SPOT_MOVED` with cause `player` as evidence toward `gain('reflect')`. The kit never
-   calls `gain`. Write these mappings in one place in `day.js`, reviewed like the lines.
-5. **Clock and seeds.** Drive `kit.setHour(h, 'clock')` from the day clock and `kit.newDay(day)` at day start.
-   Player changes to the mirror go through `kit.setMirrorDeg(id, deg, 'player')` so attempts are recorded.
-6. **Teacher log.** `kit.W.attempts` holds every player change with the hour, the angle and where the light landed.
+4. **The bridge to the core.** In `day.js`, subscribe to the kit's bus. The kit's events are inputs to the core's
+   existing deed rules, never deeds by themselves. A single spot change is never enough to save an idea: both
+   learning audits flagged one-click credit. Examples of what a deed rule may combine: a prediction she made, then
+   checked by the world (she bet where the light would land, `EVT_SPOT_MOVED` with cause `player` confirms it); a
+   result she held (a target lit by her, `EVT_LIGHT_ON_TARGET` with cause `player`, kept for some seconds); the cart
+   cutting a beam she had aimed, while she watched (`EVT_BEAM_BLOCKED`) as part of the 'blocks' deed. Events with
+   cause `shown` are never evidence of her own deed. The kit never calls `gain`. Keep these rules in one place in
+   `day.js`, reviewed like the lines.
+5. **Clock, seeds and attempts.** Drive `kit.setHour(h, 'clock')` from the day clock and `kit.newDay(day)` at day
+   start. Her changes go through `kit.setMirrorDeg(id, deg, 'player')`; a hint's demonstration uses cause `'shown'`.
+   Call `kit.commitAttempt()` when she releases the control or presses a button: one try, one record.
+6. **Teacher log.** `kit.W.attempts` holds every committed try with the hour, the angle, where the light landed and
+   `help` (alone, hinted, shown).
    Merge it with the core's deeds and (from round 8) beliefs.
 
 ## Checker list after the merge
 - [ ] One light rule only: grep shows no second ray tracer; the adapter wraps the game's rule.
 - [ ] `node --test test/kit.test.mjs` passes inside the game repo (copy the test, point it at the game's data).
+- [ ] Reflectance comes from data per object (mirror about 0.9, ice about 0.08); no global bounce factor.
+- [ ] A "show me" never appears as cause `player`, and a slider drag makes one attempt.
 - [ ] No event fires twice for one change (watch the bus log while standing still for 30 s: only creature choices).
 - [ ] The cat leaves a missing spot within one frame and sleeps after ten seconds of searching.
 - [ ] The snowman does not melt from a beam swept across it; it melts after about three seconds of steady light.

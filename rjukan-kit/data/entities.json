@@ -61,7 +61,8 @@
    "tags": [
     "reflective",
     "mirror"
-   ]
+   ],
+   "reflectance": 0.9
   }
  ],
  "things": [
@@ -101,7 +102,9 @@
      352,
      41
     ]
-   ]
+   ],
+   "reflectance": 0.08,
+   "_reflectance": "Smooth ice returns only a few percent at this angle (about 6 to 8 percent near 60 degrees from the normal)."
   },
   {
    "id": "snowman",

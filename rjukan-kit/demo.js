@@ -23,7 +23,9 @@ function syncInputs() {
 }
 $('hour').addEventListener('input', (e) => { kit.setHour(+e.target.value, 'player'); syncInputs(); });
 $('tilt').addEventListener('input', (e) => { kit.setMirrorDeg('mirrorA', +e.target.value, 'player'); syncInputs(); });
-document.querySelectorAll('[data-aim]').forEach((b) => b.addEventListener('click', () => { kit.setMirrorDeg('mirrorA', kit.normalToHit('mirrorA', AIM[b.dataset.aim]), 'player'); syncInputs(); }));
+$('tilt').addEventListener('change', () => kit.commitAttempt());
+$('hour').addEventListener('change', () => kit.commitAttempt());
+document.querySelectorAll('[data-aim]').forEach((b) => b.addEventListener('click', () => { kit.setMirrorDeg('mirrorA', kit.normalToHit('mirrorA', AIM[b.dataset.aim]), 'shown'); kit.commitAttempt(); syncInputs(); }));
 $('cart').addEventListener('click', () => { const c = kit.W.things.find((t) => t.size); kit.setCart(!c.running); syncInputs(); });
 $('play').addEventListener('click', () => { playing = !playing; syncInputs(); });
 $('newday').addEventListener('click', () => { kit.newDay(); syncInputs(); });
@@ -48,7 +50,7 @@ function renderState() {
     ['Snowman', `${Math.round(th('snowman').ice * 100)}% ice${th('snowman').melting && !th('snowman').melted ? ', melting' : ''}`],
     ['Ice rink', `${Math.round(th('rink').ice * 100)}% ice${th('rink').melting && !th('rink').melted ? ', melting' : ''}`],
     ['Neighbour', (th('neighbour').dazzledUntil || 0) > kit.W.t ? 'dazzled, covering her eyes' : 'at the window'],
-    ['Attempts logged', String(kit.W.attempts.length)],
+    ['Attempts logged', `${kit.W.attempts.length} (${kit.W.attempts.filter((a) => a.help === 'alone').length} alone, ${kit.W.attempts.filter((a) => a.help === 'shown').length} shown)`],
   ];
   $('state').innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
 }
