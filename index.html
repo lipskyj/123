@@ -134,8 +134,12 @@ body.touch #announce h2{font-size:clamp(22px,6vw,48px)}body.touch #announce p{fo
 }
 @media (max-width:700px){#radar{width:96px;height:96px}#ammo{font-size:32px}#hpnum{font-size:24px}#tip{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#links{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:9999;display:flex;gap:18px;padding:5px 16px calc(5px);padding-top:calc(5px + env(safe-area-inset-top,0px));background:rgba(10,14,26,.7);border:1px solid rgba(77,225,255,.3);border-top:0;border-radius:0 0 8px 8px;font:600 12px/1 var(--display);letter-spacing:.08em}
+#links a{color:var(--ion);text-decoration:none;pointer-events:auto}#links a:hover,#links a:focus{color:var(--hull);text-decoration:underline}
+#topc{top:42px!important}@media (max-width:520px){body.touch #topc{top:190px!important}}
 </style>
 
+<nav id="links" aria-label="Links"><a href="https://www.google.com" target="_blank" rel="noopener">Google</a><a href="https://www.ynet.co.il" target="_blank" rel="noopener">ynet</a></nav>
 <canvas id="c" tabindex="0"></canvas>
 
 <div id="hud" class="layer" hidden>
@@ -1008,7 +1012,7 @@ document.addEventListener('mousemove', e => {
   mouse.dx += mx; mouse.dy += my;
 });
 document.addEventListener('mousedown', e => {
-  if (e.target && e.target.closest && e.target.closest('button,.card')) return;
+  if (e.target && e.target.closest && e.target.closest('button,.card,#links')) return;
   if (G.state === 'perk') { if (document.pointerLockElement === canvas && G.perkGuard <= 0) pickPerk(perkSel); return; }
   if (G.state !== 'playing') return;
   initAudio();
@@ -1644,7 +1648,7 @@ document.addEventListener('touchstart', e => {
   enableTouch();
   if (G.state !== 'playing') return;                       // menus and upgrade cards take ordinary taps
   const tg = e.target;
-  if (tg.closest && tg.closest('.tb:not(#tfire), #slots, #od, #tauto')) return;
+  if (tg.closest && tg.closest('.tb:not(#tfire), #slots, #od, #tauto, #links')) return;
   e.preventDefault(); initAudio();
   for (const t of e.changedTouches) {
     if (tg.id === 'tfire') { touch.looks.set(t.identifier, { x: t.clientX, y: t.clientY, fire: true }); touch.fire++; tg.classList.add('held'); }
