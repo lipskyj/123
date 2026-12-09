@@ -15,6 +15,7 @@ telling the user to run slash commands. Explain things in plain language.
   - `pois.js` — tools, points of interest, "wrong tool" feedback (science must stay accurate)
   - `audio.js` — procedural Web Audio music and SFX (no audio files)
 - `index.html` (root) — "Helios Breach", a single-file WebGL arena shooter (exported from a Claude artifact; ~2.2 MB, self-contained). Served at the GitHub Pages root.
+- `nearby/` — "קרוב": opt-in friend-proximity alerts (web prototype on a Cloudflare Worker, `karov` on workers.dev). See `nearby/README.md`.
 - `problem-solver/index.html` — older "Educational Problem Solver" React demo (moved from root), unrelated.
 
 ## How to run
@@ -52,3 +53,4 @@ Serve the repo statically, e.g. `python3 -m http.server 8000`, then open
 ## Lessons
 <!-- One line each: what went wrong / what to always do. Newest at the bottom. -->
 - In the cloud container, headless Chromium loads the game with no console errors, but `page.screenshot` hangs (software WebGL + 32 MB splat), even with rAF frozen. Check load + console errors there and report "visuals not verified"; real visual checks need a GPU machine or the user's phone.
+- In the cloud container, `*.workers.dev` is blocked by the egress proxy, so a deployed Worker can't be fetched from here. Test it locally with `npx wrangler dev` (installed in the scratchpad) + Playwright instead.

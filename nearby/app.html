@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>קרוב — מישהו שאתה מכיר בסביבה</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --line:#334155; --text:#f1f5f9; --muted:#94a3b8;
+          --accent:#22c55e; --accent2:#f59e0b; --danger:#ef4444; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--text);
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 480px; margin: 0 auto; padding: 20px 16px calc(32px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 28px; margin: 4px 0 2px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin: 14px 0; }
+  .card h2 { font-size: 18px; margin: 0 0 10px; }
+  label { display:block; margin-bottom:6px; color: var(--muted); }
+  input { width:100%; font-size:18px; padding:12px; border-radius:12px; border:1px solid var(--line);
+    background:#0b1222; color:var(--text); }
+  button { font: inherit; border: 0; border-radius: 12px; padding: 12px 16px; cursor: pointer;
+    background: #334155; color: var(--text); min-height: 48px; }
+  button.primary { background: var(--accent); color: #052e16; font-weight: 700; width: 100%; font-size: 19px; }
+  button.warn { background: var(--accent2); color: #3b2300; font-weight: 700; width: 100%; }
+  button.link { background: none; color: var(--muted); padding: 8px; min-height: auto; text-decoration: underline; }
+  button.small { padding: 6px 10px; min-height: 36px; font-size: 15px; }
+  .row { display:flex; gap:10px; align-items:center; }
+  .row > * { flex: 1; }
+  .status { text-align:center; padding: 22px 12px; }
+  .dot { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 12px; display:grid; place-items:center;
+    font-size: 44px; background: #1f2a3d; border: 3px solid var(--line); }
+  .on .dot { border-color: var(--accent); animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.55); } 100% { box-shadow: 0 0 0 28px rgba(34,197,94,0); } }
+  .statusText { font-size: 20px; font-weight: 700; }
+  .hint { color: var(--muted); font-size: 15px; }
+  ul.friends { list-style:none; padding:0; margin:0; }
+  ul.friends li { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px solid var(--line); }
+  ul.friends li:first-child { border-top:0; }
+  .near-badge { color: var(--accent); font-weight: 700; margin-inline-start: 6px; }
+  .err { color: #fecaca; background:#450a0a; border-radius:12px; padding:10px 12px; margin:10px 0; }
+  .hidden { display:none !important; }
+  #alert { position: fixed; inset: 0; background: rgb(5, 46, 22); display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; padding: 24px; z-index: 10; }
+  #alert .big { font-size: 64px; }
+  #alert .who { font-size: 34px; font-weight: 800; margin: 8px 0; }
+  #alert .what { font-size: 20px; color: #bbf7d0; margin-bottom: 24px; }
+  #alert button { max-width: 320px; }
+  footer { color: var(--muted); font-size: 13px; text-align:center; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>📍 קרוב</h1>
+  <p class="sub">רטט כשמישהו שאתה מכיר — וגם הסכים — נמצא לידך.</p>
+  <div id="error" class="err hidden"></div>
+
+  <!-- Join -->
+  <section id="joinView" class="hidden">
+    <div id="inviteBanner" class="card hidden"><b id="inviterName"></b> הזמין/ה אותך. אחרי ההרשמה תהיו מחוברים, ושניכם תקבלו רטט כשתהיו קרובים.</div>
+    <div class="card">
+      <h2>איך קוראים לך?</h2>
+      <label for="nameInput">השם שחברים יראו בהתראה</label>
+      <input id="nameInput" maxlength="40" autocomplete="given-name" placeholder="למשל: יוסי">
+      <p class="hint">אף אחד לא רואה איפה אתה. חברים שאישרת רואים רק "קרוב אליך" כשאתם במרחק של עד כ־200 מטר. אין שמירת היסטוריית מיקום.</p>
+      <button id="joinBtn" class="primary">הצטרפות</button>
+    </div>
+  </section>
+
+  <!-- Accept an invite when already joined -->
+  <section id="acceptView" class="card hidden">
+    <h2>להתחבר ל<span id="acceptName"></span>?</h2>
+    <p class="hint">שניכם תקבלו רטט כשתהיו קרובים. אפשר לנתק בכל רגע.</p>
+    <div class="row"><button id="acceptBtn" class="primary">כן, להתחבר</button><button id="acceptNo">לא עכשיו</button></div>
+  </section>
+
+  <!-- Main -->
+  <section id="mainView" class="hidden">
+    <div id="statusCard" class="card status">
+      <div class="dot" id="dot">💤</div>
+      <div class="statusText" id="statusText">כבוי</div>
+      <div class="hint" id="statusHint">לחץ "התחל" כשאתה יוצא. הדף צריך להישאר פתוח על המסך.</div>
+      <div style="margin-top:14px"><button id="toggleBtn" class="primary">התחל לחפש</button></div>
+    </div>
+
+    <div class="card">
+      <h2>החברים שלי (<span id="friendCount">0</span>)</h2>
+      <ul class="friends" id="friendList"></ul>
+      <p class="hint" id="noFriends">עדיין אין חברים. שלח קישור הזמנה — מי שנכנס ומאשר מתחבר אליך.</p>
+      <button id="inviteBtn" class="warn">הזמנת חבר 📨</button>
+      <p class="hint hidden" id="copied">הקישור הועתק — הדבק אותו בוואטסאפ.</p>
+    </div>
+
+    <div class="card">
+      <h2>טוב לדעת</h2>
+      <p class="hint">• זו גרסת ניסיון: היא עובדת רק כשהדף פתוח (המסך נשאר דולק כשאפשר). כשהטלפון בכיס עם מסך כבוי — לא.<br>
+      • באייפון אין רטט מדפדפן, לכן יש צליל והתראה גדולה על המסך.<br>
+      • שניכם צריכים להיות עם הדף פתוח באותו זמן.</p>
+      <button id="testBtn" class="small">נסה איך נראית התראה</button>
+    </div>
+    <footer>מחובר בשם <b id="meName"></b> · <button id="deleteBtn" class="link">מחיקת החשבון</button></footer>
+  </section>
+</main>
+
+<div id="alert" class="hidden" role="alertdialog" aria-live="assertive">
+  <div class="big">👀</div>
+  <div class="who" id="alertWho"></div>
+  <div class="what" id="alertWhat"></div>
+  <button class="primary" id="alertOk">ראיתי, תודה</button>
+</div>
+
+<script>
+(() => {
+  const KEY = "karov.secret";
+  const SEND_EVERY_MS = 20000, MOVE_RESEND_M = 25, REALERT_MS = 20 * 60 * 1000;
+  const $ = (id) => document.getElementById(id);
+  let secret = localStorage.getItem(KEY);
+  const params = new URLSearchParams(location.search);
+  let invite = (params.get("i") || "").trim();
+  let me = null, watchId = null, timer = null, lastPos = null, lastSent = null, wakeLock = null;
+  let running = false, audioCtx = null, nearNow = new Set();
+  const lastAlert = {};
+
+  function showError(msg) { const e = $("error"); e.textContent = msg; e.classList.toggle("hidden", !msg); }
+  function show(view) { for (const v of ["joinView", "acceptView", "mainView"]) $(v).classList.toggle("hidden", v !== view); }
+
+  async function api(path, body) {
+    const headers = { "content-type": "application/json" };
+    if (secret) headers.authorization = "Bearer " + secret;
+    const r = await fetch("/api/" + path, { method: "POST", headers, body: JSON.stringify(body || {}) });
+    const data = await r.json().catch(() => ({}));
+    if (r.status === 401 && path !== "join") { localStorage.removeItem(KEY); secret = null; }
+    if (!r.ok) throw Object.assign(new Error(data.error || "error"), { status: r.status });
+    return data;
+  }
+
+  function clearInviteFromUrl() { invite = ""; history.replaceState(null, "", location.pathname); }
+
+  function renderFriends(nearSet) {
+    const list = $("friendList"); list.textContent = "";
+    for (const f of me.friends) {
+      const li = document.createElement("li");
+      const name = document.createElement("span"); name.textContent = f.name;
+      if (nearSet && nearSet.has(f.pub)) { const b = document.createElement("span"); b.className = "near-badge"; b.textContent = "• קרוב!"; name.append(b); }
+      const rm = document.createElement("button"); rm.className = "small"; rm.textContent = "ניתוק";
+      rm.onclick = async () => {
+        if (!confirm(`לנתק את ${f.name}? שניכם תפסיקו לקבל התראות זה על זה.`)) return;
+        try { const d = await api("remove", { pub: f.pub }); me.friends = d.friends; renderFriends(nearNow); } catch { showError("הניתוק נכשל, נסה שוב."); }
+      };
+      li.append(name, rm); list.append(li);
+    }
+    $("friendCount").textContent = me.friends.length;
+    $("noFriends").classList.toggle("hidden", me.friends.length > 0);
+  }
+
+  async function loadMe() {
+    me = await api("me");
+    $("meName").textContent = me.name;
+    renderFriends(nearNow);
+  }
+
+  async function start() {
+    showError("");
+    if (!secret) { show("joinView"); return; }
+    try { await loadMe(); } catch (e) {
+      if (e.status === 401) return start();
+      showError("אין חיבור לשרת. בדוק אינטרנט ונסה לרענן."); return;
+    }
+    if (invite && invite !== me.invite) {
+      try {
+        const info = await api("invite-info", { invite });
+        $("acceptName").textContent = info.name; show("acceptView"); return;
+      } catch { showError("קישור ההזמנה לא תקין."); clearInviteFromUrl(); }
+    } else if (invite) { clearInviteFromUrl(); }
+    show("mainView");
+  }
+
+  // ---------- join / accept ----------
+  $("joinBtn").onclick = async () => {
+    const name = $("nameInput").value.trim();
+    if (!name) { $("nameInput").focus(); return; }
+    $("joinBtn").disabled = true;
+    try {
+      const d = await api("join", { name });
+      secret = d.secret; localStorage.setItem(KEY, secret);
+      if (invite) { try { await api("accept", { invite }); } catch {} clearInviteFromUrl(); }
+      await start();
+    } catch { showError("ההרשמה נכשלה, נסה שוב."); }
+    $("joinBtn").disabled = false;
+  };
+  $("acceptBtn").onclick = async () => {
+    try { const d = await api("accept", { invite }); me.friends = d.friends; renderFriends(nearNow); }
+    catch { showError("החיבור נכשל — אולי הקישור כבר לא בתוקף."); }
+    clearInviteFromUrl(); show("mainView");
+  };
+  $("acceptNo").onclick = () => { clearInviteFromUrl(); show("mainView"); };
+
+  // ---------- invite ----------
+  $("inviteBtn").onclick = async () => {
+    const link = location.origin + "/?i=" + me.invite;
+    const text = `${me.name} מזמין/ה אותך ל"קרוב": כשנהיה במרחק של כמה מאות מטרים אחד מהשני, שנינו נקבל התראה — ונוכל להיפגש. בלי לחשוף מיקום. ${link}`;
+    if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(text); $("copied").classList.remove("hidden"); }
+    catch { prompt("העתק את הקישור:", link); }
+  };
+
+  // ---------- alerts ----------
+  function unlockAudio() {
+    try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch {}
+  }
+  function chime() {
+    if (!audioCtx) return;
+    const t0 = audioCtx.currentTime;
+    [660, 880, 1100, 880, 1100].forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0 + i * 0.18);
+      g.gain.exponentialRampToValueAtTime(0.35, t0 + i * 0.18 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.18 + 0.16);
+      o.connect(g).connect(audioCtx.destination); o.start(t0 + i * 0.18); o.stop(t0 + i * 0.18 + 0.17);
+    });
+  }
+  function fireAlert(name, dist) {
+    $("alertWho").textContent = name;
+    $("alertWhat").textContent = `נמצא/ת קרוב אליך — בערך ${dist} מטר. תרים את הראש 👀 אפשר גם להתקשר.`;
+    $("alert").classList.remove("hidden");
+    if (navigator.vibrate) navigator.vibrate([500, 200, 500, 200, 900]);
+    chime();
+  }
+  $("alertOk").onclick = () => $("alert").classList.add("hidden");
+  $("testBtn").onclick = () => { unlockAudio(); fireAlert("ככה תיראה התראה", 150); };
+
+  // ---------- location loop ----------
+  function metersBetween(a, b) {
+    const R = 6371000, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  async function send(force) {
+    if (!running || !lastPos) return;
+    const now = Date.now();
+    if (!force && lastSent && now - lastSent.t < SEND_EVERY_MS && metersBetween(lastSent, lastPos) < MOVE_RESEND_M) return;
+    lastSent = { ...lastPos, t: now };
+    try {
+      const d = await api("loc", lastPos);
+      const ids = new Set(d.near.map((n) => n.pub));
+      for (const n of d.near) {
+        if (!nearNow.has(n.pub) && (!lastAlert[n.pub] || now - lastAlert[n.pub] > REALERT_MS)) {
+          lastAlert[n.pub] = now; fireAlert(n.name, n.dist);
+        }
+      }
+      nearNow = ids; renderFriends(nearNow);
+      $("statusText").textContent = ids.size ? `${ids.size} קרובים אליך עכשיו!` : "מחפש… אף אחד לא קרוב כרגע";
+      $("statusHint").textContent = `עודכן ${new Date().toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" })} · דיוק GPS כ־${Math.round(lastPos.acc)} מ'`;
+      showError("");
+    } catch (e) {
+      if (e.status === 401) { stop(); start(); return; }
+      $("statusHint").textContent = "אין חיבור לשרת כרגע — מנסה שוב…";
+    }
+  }
+  async function keepAwake() {
+    try { if ("wakeLock" in navigator && running && document.visibilityState === "visible") wakeLock = await navigator.wakeLock.request("screen"); } catch {}
+  }
+  function startWatching() {
+    if (!("geolocation" in navigator)) { showError("הדפדפן הזה לא תומך במיקום."); return; }
+    unlockAudio();
+    running = true;
+    $("statusCard").classList.add("on"); $("dot").textContent = "📡";
+    $("statusText").textContent = "מאתר מיקום…"; $("toggleBtn").textContent = "עצור";
+    $("toggleBtn").classList.remove("primary");
+    watchId = navigator.geolocation.watchPosition(
+      (p) => { lastPos = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy }; send(false); },
+      (err) => {
+        if (err.code === 1) { stop(); showError("לא ניתנה הרשאת מיקום. אפשר לאשר בהגדרות הדפדפן ← הרשאות אתר ← מיקום, ואז ללחוץ שוב 'התחל'."); }
+        else $("statusHint").textContent = "מחכה לאות GPS…";
+      },
+      { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
+    timer = setInterval(() => send(true), SEND_EVERY_MS);
+    keepAwake();
+  }
+  function stop() {
+    running = false;
+    if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+    watchId = null; clearInterval(timer); timer = null; lastSent = null; nearNow = new Set();
+    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+    $("statusCard").classList.remove("on"); $("dot").textContent = "💤";
+    $("statusText").textContent = "כבוי"; $("statusHint").textContent = "לא שולח מיקום. לחץ \"התחל\" כשאתה יוצא.";
+    $("toggleBtn").textContent = "התחל לחפש"; $("toggleBtn").classList.add("primary");
+    if (secret) api("pause").catch(() => {});
+    if (me) renderFriends(nearNow);
+  }
+  $("toggleBtn").onclick = () => (running ? stop() : startWatching());
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && running) { keepAwake(); send(true); } });
+
+  $("deleteBtn").onclick = async () => {
+    if (!confirm("למחוק את החשבון? כל החיבורים יימחקו.")) return;
+    stop();
+    try { await api("delete"); } catch {}
+    localStorage.removeItem(KEY); secret = null; me = null; show("joinView");
+  };
+
+  if (invite && !secret) {
+    fetch("/api/invite-info", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ invite }) })
+      .then((r) => r.ok ? r.json() : null).then((d) => { if (d) { $("inviterName").textContent = d.name; $("inviteBanner").classList.remove("hidden"); } });
+  }
+  start();
+})();
+</script>
+</body>
+</html>
