@@ -62,7 +62,7 @@
       <h2>איך קוראים לך?</h2>
       <label for="nameInput">השם שחברים יראו בהתראה</label>
       <input id="nameInput" maxlength="40" autocomplete="given-name" placeholder="למשל: יוסי">
-      <p class="hint">אף אחד לא רואה איפה אתה. חברים שאישרת רואים רק "קרוב אליך" כשאתם במרחק של עד כ־200 מטר. אין שמירת היסטוריית מיקום.</p>
+      <p class="hint">חברים לא רואים מפה או את המיקום שלך — רק "קרוב אליך" כשאתם במרחק של עד כ־200 מטר. אין שמירת היסטוריית מיקום. התחבר רק עם אנשים שאתה סומך עליהם.</p>
       <button id="joinBtn" class="primary">הצטרפות</button>
     </div>
   </section>
@@ -252,7 +252,8 @@
       nearNow = ids; renderFriends(nearNow);
       $("statusText").textContent = ids.size ? `${ids.size} קרובים אליך עכשיו!` : "מחפש… אף אחד לא קרוב כרגע";
       $("statusHint").textContent = `עודכן ${new Date().toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" })} · דיוק GPS כ־${Math.round(lastPos.acc)} מ'`;
-      showError("");
+      if (lastPos.acc > 300) showError("המיקום לא מדויק מספיק, ולכן לא תקבל התראות. באייפון: הגדרות ← פרטיות ← שירותי מיקום ← Safari ← להפעיל \"מיקום מדויק\". באנדרואיד: להפעיל \"דיוק מיקום של Google\". בתוך בניין עדיף ליד חלון או בחוץ.");
+      else showError("");
     } catch (e) {
       if (e.status === 401) { stop(); start(); return; }
       $("statusHint").textContent = "אין חיבור לשרת כרגע — מנסה שוב…";
