@@ -2,28 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Characters for learning games</title>
-<meta name="description" content="A short film of 3D characters who walk, react and answer. Sooner or later, they turn up in most of my learning games.">
+<meta name="description" content="Play with 3D characters: walk, fly, flip and dance. Sooner or later, they turn up in most of my learning games.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Characters for learning games">
-<meta property="og:description" content="The kind of experiments I'm doing. Sooner or later, they turn up in most of my games.">
+<meta property="og:description" content="Pick a character and play: walk, fly, flip and dance. The kind of experiments I'm doing.">
 <meta property="og:url" content="https://lipskyj.github.io/123/characters/">
 <meta property="og:image" content="https://lipskyj.github.io/123/characters/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="play/play.css">
+<script type="importmap">{"imports":{"three":"./play/vendor/three.module.js"}}</script>
 <style>
 @font-face{font-family:Src;src:url(source-sans-3-latin-400-normal.woff2);font-weight:400;font-display:swap}
 @font-face{font-family:Src;src:url(source-sans-3-latin-700-normal.woff2);font-weight:700;font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;background:#1f4a52;color:#fbf7ef;font:20px/1.5 Src,'Source Sans 3',Arial,sans-serif}
-main{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,56px) 20px 64px}
-h1{margin:0 0 8px;font-size:clamp(34px,5.4vw,60px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
-.lead{margin:0 0 28px;font-size:clamp(20px,2.2vw,25px);max-width:36em}
+.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;background:#1f4a52 url(hero.jpg) center 30%/cover}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(20,50,56,0) 35%,rgba(20,50,56,.88) 78%,#1f4a52)}
+.hero div{position:relative;z-index:1;width:100%;max-width:1160px;margin:0 auto;padding:0 20px clamp(28px,5vw,56px)}
+main{max-width:1160px;margin:0 auto;padding:36px 20px 64px}
+h1{margin:0 0 8px;font-size:clamp(38px,6vw,72px);line-height:1.03;letter-spacing:-.01em;text-wrap:balance}
+.lead{margin:0 0 22px;font-size:clamp(20px,2.2vw,25px);max-width:34em}
+#go{font:700 23px/1 Src,Arial,sans-serif;color:#17363c;background:#ffd08a;border:0;border-radius:16px;padding:20px 34px;cursor:pointer}#go:hover{background:#ffdba6}
 video{display:block;width:100%;aspect-ratio:16/9;background:#10282d;border-radius:14px}
-h2{margin:44px 0 6px;font-size:28px;line-height:1.2}
+h2{margin:44px 0 10px;font-size:30px;line-height:1.2}h2:first-child{margin-top:0}
 p{max-width:36em;margin:0 0 14px}
 small{display:block;margin-top:44px;font-size:16px;color:#d5e2e1;max-width:46em}
 a{color:#ffd08a}
@@ -31,14 +37,23 @@ a{color:#ffd08a}
 </style>
 </head>
 <body>
-<main>
+<div class="hero"><div>
 <h1>The kind of experiments I’m doing</h1>
-<p class="lead">3D characters for learning games. They walk, react and answer. Sooner or later, they turn up in most of my games.</p>
+<p class="lead">3D characters for learning games. Pick one and try them: walk, fly, flip, dance. Sooner or later, they turn up in most of my games.</p>
+<button id="go">Play with them</button>
+</div></div>
+<main>
+<h2>The film</h2>
 <video controls playsinline muted preload="metadata" poster="poster.jpg"><source src="characters.mp4" type="video/mp4">Your browser cannot play this film. <a href="characters.mp4">Download it</a>.</video>
 <h2>Why characters?</h2>
 <p>In Prime Minister for a Day, the finance minister knows something you don’t. Ask her a real question, and she opens up. Accuse her, and she closes up.</p>
 <p>So students practise asking good questions. The questions they choose can show how they think, not only whether they got the answer right.</p>
-<small>The film has no sound. The lifelike people come from the Microsoft Rocketbox library (MIT licence). Some of the townspeople use Adobe Mixamo characters and movement by Quaternius. The people and the scenes in the games are invented.</small>
+<small>The people come from the Microsoft Rocketbox library (MIT licence). The flips and dances are real movement, recorded by the Carnegie Mellon University Graphics Lab (mocap.cs.cmu.edu, created with funding from NSF EIA-0196217). The people and the scenes in the games are invented. The film has no sound.</small>
 </main>
+<script>
+const go = document.getElementById('go');
+go.onclick = async () => { go.disabled = true; document.documentElement.style.overflow = 'hidden'; try { const { open } = await import('./play/js/play.js'); await open(() => { document.documentElement.style.overflow = ''; go.focus(); }); } catch (e) { console.error(e); go.textContent = 'It did not open. Try again'; document.documentElement.style.overflow = ''; } go.disabled = false; };
+if (location.hash === '#play') go.click();
+</script>
 </body>
 </html>

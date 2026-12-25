@@ -1,0 +1,20 @@
+// The lens and the film: soft focus, glow and grain over any scene. Quality drops by itself on a slow device.
+import * as T from 'three';
+export class Lens {
+  constructor(canvas) { const r = this.r = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.NoToneMapping; this.cam = new T.PerspectiveCamera(38, 1, .05, 60); this.level = 0; this.slow = []; this.bad = 0; this.pipe(); addEventListener('resize', () => this.size()); this.size(); }
+  pipe() {
+    this.rt = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: 4, depthTexture: new T.DepthTexture(4, 4, T.UnsignedIntType), generateMipmaps: false }); this.b1 = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, depthBuffer: false });
+    const vs = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', quad = m => { const q = new T.Mesh(new T.PlaneGeometry(2, 2), m); q.frustumCulled = false; const s = new T.Scene(); s.add(q); return s; }; this.oc = new T.Camera();
+    const U = this.U = { c: { value: this.rt.texture }, d: { value: this.rt.depthTexture }, g: { value: this.b1.texture }, px: { value: new T.Vector2() }, f: { value: 4 }, a: { value: 1 }, near: { value: .05 }, far: { value: 60 }, t: { value: 0 }, fade: { value: 1 }, n: { value: 1 } };
+    this.dof = quad(new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: U, vertexShader: vs, fragmentShader: `varying vec2 u;uniform sampler2D c,d;uniform vec2 px;uniform float f,a,near,far;
+float z(vec2 p){float q=texture2D(d,p).r;return near*far/(far-q*(far-near));}float coc(float k){return clamp(a*(k-f)/k*(k<f?.55:1.),-1.,1.);}
+void main(){float k=z(u),me=coc(k);vec3 s=texture2D(c,u).rgb;float w=1.;for(int i=1;i<44;i++){float r=sqrt(float(i)/44.),t=float(i)*2.39996;vec2 o=vec2(cos(t),sin(t))*r*px*15.;float q=z(u+o),b=coc(q);float use=q>k?min(abs(b),abs(me)):abs(b);float hit=smoothstep(r-.12,r+.02,use);vec3 e=texture2D(c,u+o).rgb;float l=1.+min(3.,dot(e,vec3(.33)))*.35;s+=e*hit*l;w+=hit*l;}gl_FragColor=vec4(s/w,1.);}` }));
+    this.out = quad(new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: U, vertexShader: vs, fragmentShader: `varying vec2 u;uniform sampler2D g;uniform float t,fade;uniform vec2 px;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+vec3 film(vec3 x){x*=.92;vec3 a=x*(x*2.51+.03),b=x*(x*2.43+.59)+.14;return clamp(a/b,0.,1.);}
+void main(){vec3 c=texture2D(g,u).rgb;vec3 b=textureLod(g,u,3.5).rgb*.35+textureLod(g,u,5.).rgb*.4+textureLod(g,u,6.5).rgb*.25;c+=max(b-.75,0.)*.22+b*.035;c=film(c);c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,.93);c=mix(c,c*vec3(1.035,1.,.955)+vec3(-.004,.002,.012)*(1.-c),.9);vec2 q=u-.5;c*=1.-dot(q,q)*.55;c=mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));c+=(h(u/px+fract(t)*61.)-.5)*.022;gl_FragColor=vec4(c*fade,1.);}` }));
+  }
+  size() { const w = innerWidth, h = innerHeight, k = Math.min(devicePixelRatio, [1.5, 1.15, .85, .65][this.level]); this.r.setPixelRatio(k); this.r.setSize(w, h, false); const W = Math.round(w * k), H = Math.round(h * k); this.rt.setSize(W, H); this.b1.setSize(W, H); this.U.px.value.set(1 / W * H / 900, 1 / H * H / 900); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
+  post(scene, c, focus, open, dt) { // any scene through the same lens and film
+    const U = this.U, r = this.r; U.f.value = focus; U.a.value = open * (this.level > 2 ? .6 : 1); U.near.value = c.near; U.far.value = c.far; U.t.value = this.film = ((this.film || 0) + dt) % 100; r.setRenderTarget(this.rt); r.render(scene, c); r.setRenderTarget(this.b1); r.render(this.dof, this.oc); r.setRenderTarget(null); r.render(this.out, this.oc); this.tune(dt); }
+  tune(dt) { if (this.fix || document.hidden) return; this.slow.push(dt); if (this.slow.length < 70) return; const m = this.slow.sort((a, b) => a - b)[45]; this.slow = []; if (m > .026 && this.level < 3) { if (++this.bad >= 2) { this.level++; this.bad = 0; this.size(); } } else this.bad = 0; } 
+}
