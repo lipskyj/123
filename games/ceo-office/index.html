@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>מנכ״ל ליום אחד: המשרד</title>
+<!--shelf--><meta name="description" content="דקה אחת לחפש. שני טלפונים. על מה תסמכו? מחפשים על השולחן, במחשב ואפילו בפח, ואז מחלקים מה שלא מספיק לכולם."><meta name="theme-color" content="#1c4030"><meta property="og:type" content="website"><meta property="og:title" content="ארבע דקות במשרד"><meta property="og:description" content="דקה אחת לחפש. שני טלפונים. על מה תסמכו?"><meta property="og:image" content="https://lipskyj.github.io/123/games/art/ceo-office-share.jpg"><meta property="og:url" content="https://lipskyj.github.io/123/games/ceo-office/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c4030'/%3E%3Cpath d='M22 16l28 16-28 16z' fill='%23ffd257'/%3E%3C/svg%3E"><!--/shelf-->
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<link rel="stylesheet" href="game.css"></head><body>
+<canvas id="c" aria-label="המשרד. גוררים כדי להסתכל סביב"></canvas>
+<div id="dots"></div>
+<div id="clock" hidden><b id="time">4:00</b><span id="phase"></span></div>
+<div id="task" hidden></div>
+<nav id="bar" hidden><button id="notebtn">המחברת שלי <b id="count">0</b></button><button id="stand">להתקרב לשולחן</button><button id="mute" aria-pressed="false">צליל פועל</button><button id="ready" hidden>סיימתי לבדוק</button></nav>
+<button class="turn" id="left" aria-label="להסתכל שמאלה" hidden>‹ <b></b></button><button class="turn" id="right" aria-label="להסתכל ימינה" hidden><b></b> ›</button>
+<button id="answer" hidden>הטלפון מצלצל. לענות</button>
+<div id="doc" role="dialog" aria-modal="false" hidden><div id="page"></div><button id="shut">לסגור</button></div>
+<aside id="call" hidden></aside>
+<main id="card"></main>
+<p id="say" role="status" aria-live="polite"></p>
+<div id="load">פותחים את המשרד…</div>
+<script type="module" src="room.js"></script><script type="module" src="game.js"></script>
+<!--shelf--><script src="../shared/home.js" data-on="#card" data-side="left"></script><!--/shelf-->
+</body></html>

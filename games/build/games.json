@@ -1,0 +1,240 @@
+[
+ {
+  "id": "rjukan",
+  "he": "ריוקאן · משחק האור",
+  "en": "Rjukan · The Game of Light",
+  "qhe": "עיירה בלי שמש כל החורף. איך מביאים אליה אור?",
+  "qen": "A town without sun all winter. How do you bring it light?",
+  "she": "הולכים ברחובות עיירה אמיתית בנורווגיה, מנסים, טועים, ומשכנעים את התושבים בעזרת מה שראיתם בניסוי.",
+  "sen": "Walk a real Norwegian town, experiment, get it wrong, and convince its people with what you saw.",
+  "ghe": "חקר מדעי, הסקה מראיות, אור והחזרה",
+  "gen": "Scientific inquiry, reasoning from evidence, light and reflection",
+  "ehe": "הניחוש שלפני הניסוי מול ההסבר שאחריו, ואם התושבים השתכנעו.",
+  "een": "The guess before each experiment against the explanation after it, and whether the townspeople were convinced.",
+  "lang": [
+   "he"
+  ],
+  "title": "#cover",
+  "side": "left",
+  "c": "#142a5c",
+  "pos": "70% 50%",
+  "text": "L"
+ },
+ {
+  "id": "masada",
+  "he": "מצדה · מסע המים",
+  "en": "Masada · The Water Journey",
+  "qhe": "הר במדבר, כמעט בלי גשם. מאיפה מגיעים המים לפסגה?",
+  "qen": "A desert mountain with hardly any rain. How does water reach the top?",
+  "she": "בודקים כוח, גובה ואנרגיה על ההר עצמו, כשכל כד מים נספר.",
+  "sen": "Test force, height and energy on the mountain itself, where every jar of water counts.",
+  "ghe": "אנרגיה ועבודה, תכנון עם משאב מוגבל, היסטוריה וגאוגרפיה",
+  "gen": "Energy and work, planning with a limited resource, history and geography",
+  "ehe": "הכדים שנשארו, והחוק שהתלמיד בחר כדי להסביר כל ניסוי.",
+  "een": "The jars that are left, and the law each student chose to explain an experiment.",
+  "lang": [
+   "he"
+  ],
+  "title": "#cover",
+  "side": "left",
+  "c": "#5a1f33",
+  "pos": "65% 50%",
+  "text": "L"
+ },
+ {
+  "id": "caesarea",
+  "he": "קיסריה · משחק הקול",
+  "en": "Caesarea · The Game of Sound",
+  "qhe": "תאטרון בן אלפיים שנה, בלי רמקולים. איך שומעים בשורה האחרונה?",
+  "qen": "A theatre two thousand years old, without speakers. How does the last row hear?",
+  "she": "מנסים גלים, הד ומרחק לפני הקונצרט הגדול בתאטרון על שפת הים.",
+  "sen": "Try waves, echo and distance before the big concert in the theatre by the sea.",
+  "ghe": "גלי קול, ניסוי מבוקר, הקשבה",
+  "gen": "Sound waves, controlled experiments, listening",
+  "ehe": "מה התלמיד שינה בכל ניסוי, ומה חשב שיקרה לפני שלחץ.",
+  "een": "What the student changed in each trial, and what they expected before pressing.",
+  "lang": [
+   "he"
+  ],
+  "title": "#cover",
+  "side": "left",
+  "c": "#3a1d4e",
+  "pos": "60% 50%",
+  "text": "L"
+ },
+ {
+  "id": "odessa-1881",
+  "he": "יצחק באודסה · 1881",
+  "en": "Yitzhak in Odessa · 1881",
+  "qhe": "למכור את הבית ולעבור לעיר, או להישאר? המשפחה מחכה לתשובה שלכם.",
+  "qen": "Sell the house and move to the city, or stay? Your family is waiting for your answer.",
+  "she": "הולכים בעיר שהשעון שלה לא עוצר, שומעים עדויות סותרות, ומבטיחים יותר ממה שאפשר לקיים.",
+  "sen": "Walk a city whose clock never stops, hear people contradict each other, and promise more than you can keep.",
+  "ghe": "חשיבה היסטורית, שיקול דעת כשנאמנויות מתנגשות",
+  "gen": "Historical thinking, judgement when loyalties clash",
+  "ehe": "התשובה במרץ מול התשובה במאי, ומה כתבו למי שלא קיימו לו הבטחה.",
+  "een": "The answer in March against the answer in May, and what they write to the person they let down.",
+  "lang": [
+   "he"
+  ],
+  "title": "#card h1",
+  "side": "left",
+  "c": "#3d2415",
+  "pos": "30% 50%",
+  "text": ""
+ },
+ {
+  "id": "ceo-day",
+  "he": "מנכ״ל ליום אחד",
+  "en": "CEO for a Day",
+  "qhe": "לכל אחד יש סיבה טובה. למי תגידו לא?",
+  "qen": "Everyone has a good reason. Who will you say no to?",
+  "she": "בוקר אחד, חמש פגישות, אנשים שמסתירים משהו. שואלים, מתווכחים, מחליטים ומסבירים למה.",
+  "sen": "One morning, five meetings, people who are hiding something. Ask, push back, decide and say why.",
+  "ghe": "סקרנות, נימוק, אחריות על החלטה",
+  "gen": "Curiosity, giving reasons, owning a decision",
+  "ehe": "בסוף היום מופיעה מראה: כמה שאלתם, מה זה חשף, ולאילו החלטות נתתם סיבה.",
+  "een": "The day ends with a mirror: what you asked, what it uncovered, and which decisions had a reason.",
+  "lang": [
+   "he",
+   "en",
+   "es"
+  ],
+  "title": "#title",
+  "side": "left",
+  "c": "#123a35",
+  "pos": "50% 30%",
+  "text": ""
+ },
+ {
+  "id": "ceo-office",
+  "he": "ארבע דקות במשרד",
+  "en": "Four Minutes in the Office",
+  "qhe": "דקה אחת לחפש. שני טלפונים. על מה תסמכו?",
+  "qen": "One minute to search. Two phone calls. What will you rely on?",
+  "she": "מחפשים על השולחן, במחשב ואפילו בפח, ואז מחלקים מה שלא מספיק לכולם.",
+  "sen": "Search the desk, the computer, even the bin, then share out what is not enough for everyone.",
+  "ghe": "להבדיל בין טענה לראיה, החלטה בלחץ זמן",
+  "gen": "Telling claims from evidence, deciding against the clock",
+  "ehe": "איזה מקור צורף לכל החלטה, וסיכום שאפשר להעתיק למורה.",
+  "een": "Which source backs each decision, and a summary to copy for the teacher.",
+  "lang": [
+   "he"
+  ],
+  "title": "#card",
+  "side": "left",
+  "c": "#1c4030",
+  "pos": "30% 50%",
+  "text": ""
+ },
+ {
+  "id": "pm-for-a-day",
+  "he": "ראש הממשלה ליום אחד",
+  "en": "Prime Minister for a Day",
+  "qhe": "קורקינט אחד, 64 חברי כנסת, ויום שלא מחכה. מה תספיקו עד חצות?",
+  "qen": "One scooter, 64 coalition members, and a day that will not wait. How far will you get by midnight?",
+  "she": "כל החלטה יוצאת לעיר כמו גל. הגיעו אל מי שהיא פוגעת בו לפני שהחדשות יגיעו.",
+  "sen": "Every decision spreads through the city like a wave. Reach the people it hurts before the news does.",
+  "ghe": "אזרחות, שיקולים מתנגשים, אחריות ציבורית",
+  "gen": "Civics, competing interests, public responsibility",
+  "ehe": "מה עלה לסדר היום, למי סיפרתם קודם, ואיזה שער עיתון קיבלתם.",
+  "een": "What made the agenda, who heard it from you first, and which front page you earned.",
+  "lang": [
+   "he"
+  ],
+  "title": ".title",
+  "side": "left",
+  "c": "#17365e",
+  "pos": "20% 50%",
+  "text": "R"
+ },
+ {
+  "id": "talk",
+  "he": "מה עשו המילים שלכם?",
+  "en": "What Did Your Words Do?",
+  "qhe": "אמרתם משפט אחד, והפנים שמולכם השתנו. מה קרה שם?",
+  "qen": "You said one sentence, and the face in front of you changed. What happened?",
+  "she": "מדברים עם שרת האוצר, חוזרים לרגע שבו משהו השתנה, ומנסים שוב.",
+  "sen": "Talk with the finance minister, go back to the moment something changed, and try again.",
+  "ghe": "הקשבה, אמפתיה, שאלות פתוחות",
+  "gen": "Listening, empathy, open questions",
+  "ehe": "מה התלמיד ראה בפנים, איך הסביר את זה, ומה ציפה שיקרה עם אדם אחר.",
+  "een": "What the student saw in the face, how they explained it, and what they expected from someone new.",
+  "lang": [
+   "he",
+   "en"
+  ],
+  "title": "#card.title",
+  "side": "left",
+  "c": "#1f4a52",
+  "pos": "45% 30%",
+  "text": ""
+ },
+ {
+  "id": "seven-days",
+  "he": "שבעה ימים לסדר",
+  "en": "Seven Days to the Seder",
+  "qhe": "משפחה שנפרדה ב־1929. תמצאו אותה עד ליל הסדר?",
+  "qen": "A family parted in 1929. Can you find them before the Seder?",
+  "she": "קוראים מכתבים ישנים, טסים מעל כדור הארץ, ומחפשים בית אחד בתמונת לוויין אמיתית.",
+  "sen": "Read old letters, fly over the Earth, and look for one house in a real satellite picture.",
+  "ghe": "קריאה ביקורתית של מקורות, שילוב רמזים, גאוגרפיה",
+  "gen": "Reading sources critically, combining clues, geography",
+  "ehe": "לאן טסו קודם, ואילו שני רמזים בחרו כהוכחה.",
+  "een": "Where they flew first, and which two clues they chose as proof.",
+  "lang": [
+   "he"
+  ],
+  "title": "#go",
+  "side": "right",
+  "c": "#1b1a24",
+  "pos": "50% 40%",
+  "note": {
+   "he": "פרק ראשון",
+   "en": "First chapter"
+  },
+  "text": ""
+ },
+ {
+  "id": "158-lights",
+  "he": "158 אורות",
+  "en": "158 Lights",
+  "qhe": "כל אור הוא 100,000 יהודים. איפה תניחו אותם?",
+  "qen": "Each light is 100,000 Jews. Where will you put them?",
+  "she": "שופכים אורות על גלובוס, רואים אותם עפים למקום האמיתי, וחוזרים אל 1948 ואל 1939.",
+  "sen": "Pour lights on a globe, watch them fly to the truth, and travel back to 1948 and 1939.",
+  "ghe": "חשיבה על מספרים, היסטוריה, סקרנות לקהילות אחרות",
+  "gen": "Thinking with numbers, history, curiosity about other communities",
+  "ehe": "הניחוש מול הנתונים, וההסבר שכתבו לפער הגדול ביותר.",
+  "een": "The guess against the data, and the explanation they wrote for the biggest gap.",
+  "lang": [
+   "he"
+  ],
+  "title": "#title",
+  "side": "right",
+  "c": "#5f2018",
+  "pos": "25% 50%",
+  "text": "R"
+ },
+ {
+  "id": "minyan",
+  "he": "מניין",
+  "en": "Minyan",
+  "qhe": "מחר תתעוררו בתור מישהו אחר. איך תחלקו עזרה לפני שתדעו מי?",
+  "qen": "Tomorrow you wake up as someone else. How will you share help before you know who?",
+  "she": "תוף הגרלה עם 158 כדורים מחליט מי תהיו, לפי המספרים האמיתיים.",
+  "sen": "A raffle drum with 158 balls decides who you will be, by the real numbers.",
+  "ghe": "הוגנות, הסתברות, מדגם מול שלם",
+  "gen": "Fairness, probability, a sample against the whole",
+  "ehe": "איך חילקו מתנדבים לפני שידעו מי הם, ומה שינו אחרי.",
+  "een": "How they placed volunteers before knowing who they were, and what they changed after.",
+  "lang": [
+   "he"
+  ],
+  "title": "#title",
+  "side": "right",
+  "c": "#2f7f9c",
+  "pos": "20% 50%",
+  "text": "R"
+ }
+]

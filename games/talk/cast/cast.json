@@ -1,0 +1,101 @@
+{
+ "about": "Lifelike people: 7 from CEO for a Day, 13 from Prime Minister for a Day. Models and movement: Microsoft Rocketbox (MIT, see LICENSE-characters.txt). games.json says who belongs to which game, and holds the people of Rjukan, Masada and Caesarea.",
+ "moves": [
+  "idle",
+  "listen",
+  "think",
+  "tense",
+  "nod",
+  "deny",
+  "shrug",
+  "calm",
+  "neutral",
+  "explain",
+  "sure",
+  "angry",
+  "worried",
+  "sad",
+  "walk",
+  "wave",
+  "sit"
+ ],
+ "moods": [
+  "neutral",
+  "confident",
+  "warm",
+  "annoyed",
+  "worried",
+  "hurt"
+ ],
+ "people": {
+  "michal": {
+   "sex": "f",
+   "pace": 1.21,
+   "age": "40s",
+   "suits": "chief of staff",
+   "packed": true,
+   "source": "Business_Female_04",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "Michal",
+    "מיכל"
+   ],
+   "role": [
+    "Chief of staff.",
+    "ראשת הסגל."
+   ]
+  },
+  "orna": {
+   "sex": "f",
+   "pace": 1.21,
+   "age": "50s",
+   "suits": "finance minister",
+   "packed": true,
+   "source": "Female_Adult_09",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "Orna",
+    "אורנה"
+   ],
+   "role": [
+    "Finance minister.",
+    "שרת האוצר."
+   ]
+  },
+  "david": {
+   "sex": "m",
+   "pace": 1.01,
+   "age": "60s",
+   "suits": "governor of the central bank",
+   "packed": true,
+   "source": "Business_Male_07",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "David",
+    "דוד"
+   ],
+   "role": [
+    "Governor of the central bank.",
+    "נגיד בנק ישראל."
+   ],
+   "cards": false
+  },
+  "moti": {
+   "sex": "m",
+   "pace": 1.01,
+   "age": "50s",
+   "suits": "mayor of a northern town",
+   "packed": true,
+   "source": "Male_Adult_05",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "Moti",
+    "מוטי"
+   ],
+   "role": [
+    "Mayor of a northern town.",
+    "ראש עיר בצפון."
+   ]
+  }
+ }
+}

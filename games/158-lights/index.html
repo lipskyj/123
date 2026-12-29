@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>158 אורות</title>
+<!--shelf--><meta name="description" content="כל אור הוא 100,000 יהודים. איפה תניחו אותם? שופכים אורות על גלובוס, רואים אותם עפים למקום האמיתי, וחוזרים אל 1948 ואל 1939."><meta name="theme-color" content="#5f2018"><meta property="og:type" content="website"><meta property="og:title" content="158 אורות"><meta property="og:description" content="כל אור הוא 100,000 יהודים. איפה תניחו אותם?"><meta property="og:image" content="https://lipskyj.github.io/123/games/art/158-lights-share.jpg"><meta property="og:url" content="https://lipskyj.github.io/123/games/158-lights/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235f2018'/%3E%3Cpath d='M22 16l28 16-28 16z' fill='%23ffd257'/%3E%3C/svg%3E"><!--/shelf-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-stage="load">
+<div id="room" aria-hidden="true"><img id="r-day" src="room_day.webp" alt=""><img id="r-night" alt=""><div id="jar"></div></div>
+<canvas id="globe" aria-label="גלובוס. אפשר לסובב בגרירה, או לבחור מדינה בשדה החיפוש"></canvas>
+<div id="shade"></div>
+
+<header id="top" hidden>
+  <p id="year"><b id="yearN">2026</b><span id="yearT"></span></p>
+  <p id="task"></p>
+  <div id="tools"><button id="sound" type="button" aria-pressed="true">צליל פועל</button><button id="src" type="button">מקורות</button></div>
+</header>
+
+<section id="title">
+  <h1>158 אורות</h1>
+  <p>כל אור הוא 100,000 יהודים.<br>איפה הם גרים היום?</p>
+  <button id="start" type="button" disabled>רגע, מדליקים</button>
+</section>
+
+<div id="tag" hidden><button id="less" type="button" aria-label="להחזיר אור">−</button><p><b id="tagN">0</b><span id="tagT"></span></p><button id="more" type="button" aria-label="להוסיף אור">+</button></div>
+<div id="name" hidden></div>
+<aside id="card" hidden aria-live="polite"></aside>
+<form id="find" hidden><label for="q">לא מוצאים מדינה?</label><input id="q" list="names" autocomplete="off" placeholder="שם של מדינה"><datalist id="names"></datalist></form>
+<p id="quiet" aria-live="polite"></p>
+<dialog id="sources"></dialog>
+<script type="module" src="game.js"></script>
+<!--shelf--><script src="../shared/home.js" data-on="#title" data-side="right"></script><!--/shelf-->
+</body>
+</html>

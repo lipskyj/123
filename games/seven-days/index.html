@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>שבעה ימים לסדר</title>
+<!--shelf--><meta name="description" content="משפחה שנפרדה ב־1929. תמצאו אותה עד ליל הסדר? קוראים מכתבים ישנים, טסים מעל כדור הארץ, ומחפשים בית אחד בתמונת לוויין אמיתית."><meta name="theme-color" content="#1b1a24"><meta property="og:type" content="website"><meta property="og:title" content="שבעה ימים לסדר"><meta property="og:description" content="משפחה שנפרדה ב־1929. תמצאו אותה עד ליל הסדר?"><meta property="og:image" content="https://lipskyj.github.io/123/games/art/seven-days-share.jpg"><meta property="og:url" content="https://lipskyj.github.io/123/games/seven-days/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a24'/%3E%3Cpath d='M22 16l28 16-28 16z' fill='%23ffd257'/%3E%3C/svg%3E"><!--/shelf-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="earth" aria-label="כדור הארץ. גוררים כדי לסובב"></canvas>
+<div id="hud" hidden></div>
+<div id="table"><img id="t_night" src="t_night.webp" alt="" class="on"><img id="t_seder0" alt=""><img id="t_seder1" alt=""><img id="t_door" alt=""><img id="t_shul" alt=""><img id="t_office" alt=""><img id="t_sport" alt=""><img id="t_club" alt=""></div>
+<div id="box" hidden></div>
+<div id="credit"><button id="snd" type="button">צליל פועל</button><button id="src" type="button">מקורות</button></div>
+<section id="talk" aria-live="polite"><h1>שבעה ימים לסדר</h1><p class="beat">משפחה אחת. חמישה ילדים. כולם נפרדו ב-1929.</p><div class="row"><button class="go" id="go" type="button">להתחיל</button></div></section>
+<dialog id="dlg"></dialog>
+<script type="module" src="game.js"></script>
+<!--shelf--><script src="../shared/home.js" data-on="#go" data-side="right"></script><!--/shelf-->
+</body>
+</html>

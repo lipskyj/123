@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>CEO for a Day</title>
+<!--shelf--><meta name="description" content="לכל אחד יש סיבה טובה. למי תגידו לא? בוקר אחד, חמש פגישות, אנשים שמסתירים משהו. שואלים, מתווכחים, מחליטים ומסבירים למה."><meta name="theme-color" content="#123a35"><meta property="og:type" content="website"><meta property="og:title" content="מנכ״ל ליום אחד"><meta property="og:description" content="לכל אחד יש סיבה טובה. למי תגידו לא?"><meta property="og:image" content="https://lipskyj.github.io/123/games/art/ceo-day-share.jpg"><meta property="og:url" content="https://lipskyj.github.io/123/games/ceo-day/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123a35'/%3E%3Cpath d='M22 16l28 16-28 16z' fill='%23ffd257'/%3E%3C/svg%3E"><!--/shelf-->
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><link rel="stylesheet" href="app.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head>
+<body class="on-title">
+<canvas id="view" aria-hidden="true" data-rv="3S1"></canvas>
+<div id="campus" aria-hidden="true"><div id="land"><img src="img/campus.webp" alt="" data-rv="2M1"></div></div>
+<div id="pins" hidden data-rv="2S1"></div><div id="stick" hidden aria-hidden="true"><i></i></div>
+<section id="title" data-rv-screen="1" data-rv-title="פתיחה"><h1 id="h1" data-rv="1A1"></h1><p id="intro" data-rv="1P1"></p>
+  <div class="act"><button class="btn" id="start" data-rv="1B1"></button><button class="ghost" id="cont" hidden data-rv="1B2"></button></div><div class="set"><div class="lang" id="langs"></div><div class="look"><span id="lookH" data-rv="1P3"></span><div id="looks"></div></div></div><p class="fine" id="fine" data-rv="1P2"></p></section>
+<aside id="day" class="panel" hidden data-rv-screen="2" data-rv-title="הקמפוס"><header><time id="clock" data-rv="2A1"></time><h2 id="dayH" data-rv="2A2"></h2></header>
+  <div class="scroll"><div id="news" aria-live="polite" data-rv="2P1"></div><p id="how" role="status" data-rv="2P4"></p><ol id="stops" data-rv="2Q1"></ol><p id="rule" data-rv="2P2"></p></div><div id="gs" data-rv="2P3"></div></aside>
+<div id="walk" hidden role="status"><p id="walkT"></p><i><b id="walkB"></b></i></div>
+<aside id="talk" class="panel" hidden data-rv-screen="3" data-rv-title="שיחה"><header><div class="meta"><time id="clock2"></time><button class="ghost" id="snd"></button><button class="ghost" id="leave" data-rv="3B6"></button></div><h2 id="ask" data-rv="3A1"></h2><details data-rv="3P1"><summary id="factsT"></summary><ul id="facts"></ul></details></header>
+  <div id="lines" aria-live="polite" data-rv="3P2" data-rv-src="ai"></div>
+  <div id="moves" hidden data-rv="3Q2" data-rv-src="ai"></div>
+  <div id="dec" hidden data-rv="3Q1"><small id="decH"></small><p id="decT"></p><button class="btn" id="yes" data-rv="3B1"></button><button class="ghost" id="no" data-rv="3B2"></button></div>
+  <div class="dock"><div class="r"><button id="mic" data-rv="3B3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button><div id="say"></div></div>
+  <form id="form"><input id="txt" autocomplete="off" maxlength="600" data-rv="3B4"><button id="send" data-rv="3B5"></button></form></div></aside>
+<aside id="mirror" class="panel" hidden data-rv-screen="4" data-rv-title="מראה לחשיבה"><p id="verdict" data-rv="4P1"></p><h2 id="headline" data-rv="4A1" data-rv-src="ai"></h2><h3 id="seeH" data-rv="4A2"></h3><div id="rows" data-rv="4P2" data-rv-src="ai"></div><div id="unsaid" data-rv="4P3"></div><div class="r2"><button class="btn" id="redo" data-rv="4B1"></button><button class="ghost" id="again" data-rv="4B2"></button></div></aside>
+<script type="module" src="js/main.js"></script>
+<!--shelf--><script src="../shared/home.js" data-on="#title" data-side="left"></script><!--/shelf-->
+</body></html>

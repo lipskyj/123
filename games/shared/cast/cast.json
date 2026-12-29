@@ -1,0 +1,370 @@
+{
+ "about": "Lifelike people: 7 from CEO for a Day, 13 from Prime Minister for a Day. Models and movement: Microsoft Rocketbox (MIT, see LICENSE-characters.txt). games.json says who belongs to which game, and holds the people of Rjukan, Masada and Caesarea.",
+ "moves": [
+  "idle",
+  "listen",
+  "think",
+  "tense",
+  "nod",
+  "deny",
+  "shrug",
+  "calm",
+  "neutral",
+  "explain",
+  "sure",
+  "angry",
+  "worried",
+  "sad",
+  "walk",
+  "wave",
+  "sit"
+ ],
+ "moods": [
+  "neutral",
+  "confident",
+  "warm",
+  "polite",
+  "relieved",
+  "surprised",
+  "uneasy",
+  "tense",
+  "annoyed",
+  "worried",
+  "hurt"
+ ],
+ "people": {
+  "maya": {
+   "sex": "f",
+   "pace": 1.21,
+   "age": "30s",
+   "looks": "dark hair tied back, brown dress, boots",
+   "suits": "right hand, guide, organiser",
+   "source": "Female_Adult_11"
+  },
+  "daniel": {
+   "sex": "m",
+   "pace": 1.01,
+   "age": "50s",
+   "looks": "grey hair, tweed jacket",
+   "suits": "senior expert, official, negotiator",
+   "source": "Male_Adult_03"
+  },
+  "priya": {
+   "sex": "f",
+   "pace": 1.21,
+   "age": "40s",
+   "looks": "short dark hair, black suit",
+   "suits": "data-minded leader, judge, scientist",
+   "source": "Business_Female_01"
+  },
+  "kenji": {
+   "sex": "m",
+   "pace": 1.01,
+   "age": "40s",
+   "looks": "dark hair, navy suit and tie",
+   "suits": "engineer, minister, ambitious expert",
+   "hair": 2.1,
+   "source": "Business_Male_02"
+  },
+  "leah": {
+   "sex": "f",
+   "pace": 1.21,
+   "age": "30s",
+   "looks": "short dark hair, pink jacket, jeans",
+   "suits": "researcher, journalist, teacher",
+   "source": "Female_Adult_05"
+  },
+  "sam": {
+   "sex": "m",
+   "pace": 1.01,
+   "age": "20s",
+   "looks": "short hair, brown hoodie",
+   "suits": "young worker, student, resident",
+   "cards": false,
+   "source": "Male_Adult_20"
+  },
+  "margaret": {
+   "sex": "f",
+   "pace": 1.21,
+   "age": "50s",
+   "looks": "grey hair, glasses, maroon suit",
+   "suits": "chair, minister, mentor",
+   "glasses": true,
+   "source": "Business_Female_02"
+  },
+  "michal": {
+   "sex": "f",
+   "pace": 1.21,
+   "age": "40s",
+   "suits": "chief of staff",
+   "packed": true,
+   "source": "Business_Female_04",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "Michal",
+    "מיכל"
+   ],
+   "role": [
+    "Chief of staff.",
+    "ראשת הסגל."
+   ]
+  },
+  "yoav": {
+   "sex": "m",
+   "pace": 1.01,
+   "age": "40s",
+   "suits": "military secretary",
+   "packed": true,
+   "source": "Male_Adult_08",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "Yoav",
+    "יואב"
+   ],
+   "role": [
+    "Military secretary.",
+    "המזכיר הצבאי."
+   ]
+  },
+  "ronit": {
+   "sex": "f",
+   "pace": 1.21,
+   "age": "50s",
+   "suits": "national security adviser",
+   "packed": true,
+   "source": "Business_Female_02",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "Ronit",
+    "רונית"
+   ],
+   "role": [
+    "National security adviser.",
+    "היועצת לביטחון לאומי."
+   ],
+   "glasses": true
+  },
+  "avi": {
+   "sex": "m",
+   "pace": 1.01,
+   "age": "50s",
+   "suits": "head of a coalition party",
+   "packed": true,
+   "source": "Male_Adult_14",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "Avi",
+    "אבי"
+   ],
+   "role": [
+    "Head of a coalition party.",
+    "ראש מפלגה בקואליציה."
+   ],
+   "cards": false
+  },
+  "orna": {
+   "sex": "f",
+   "pace": 1.21,
+   "age": "50s",
+   "suits": "finance minister",
+   "packed": true,
+   "source": "Female_Adult_09",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "Orna",
+    "אורנה"
+   ],
+   "role": [
+    "Finance minister.",
+    "שרת האוצר."
+   ]
+  },
+  "david": {
+   "sex": "m",
+   "pace": 1.01,
+   "age": "60s",
+   "suits": "governor of the central bank",
+   "packed": true,
+   "source": "Business_Male_07",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "David",
+    "דוד"
+   ],
+   "role": [
+    "Governor of the central bank.",
+    "נגיד בנק ישראל."
+   ],
+   "cards": false
+  },
+  "yael": {
+   "sex": "f",
+   "pace": 1.21,
+   "age": "teen",
+   "suits": "chair of the student council",
+   "packed": true,
+   "source": "Female_Adult_12",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "Yael",
+    "יעל"
+   ],
+   "role": [
+    "Chair of the student council.",
+    "יושבת ראש מועצת התלמידים."
+   ]
+  },
+  "shira": {
+   "sex": "f",
+   "pace": 1.21,
+   "age": "40s",
+   "suits": "attorney general",
+   "packed": true,
+   "source": "Business_Female_03",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "Shira",
+    "שירה"
+   ],
+   "role": [
+    "Attorney general.",
+    "היועצת המשפטית לממשלה."
+   ]
+  },
+  "moti": {
+   "sex": "m",
+   "pace": 1.01,
+   "age": "50s",
+   "suits": "mayor of a northern town",
+   "packed": true,
+   "source": "Male_Adult_05",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "Moti",
+    "מוטי"
+   ],
+   "role": [
+    "Mayor of a northern town.",
+    "ראש עיר בצפון."
+   ]
+  },
+  "wasim": {
+   "sex": "m",
+   "pace": 1.01,
+   "age": "40s",
+   "suits": "head of an arab local council",
+   "packed": true,
+   "source": "Male_Adult_07",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "Wasim",
+    "וסים"
+   ],
+   "role": [
+    "Head of an Arab local council.",
+    "ראש מועצה מקומית ערבית."
+   ]
+  },
+  "gideon": {
+   "sex": "m",
+   "pace": 1.01,
+   "age": "50s",
+   "suits": "leader of the opposition",
+   "packed": true,
+   "source": "Business_Male_04",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "Gideon",
+    "גדעון"
+   ],
+   "role": [
+    "Leader of the opposition.",
+    "ראש האופוזיציה."
+   ],
+   "cards": false
+  },
+  "noa": {
+   "sex": "f",
+   "pace": 1.21,
+   "age": "30s",
+   "suits": "tv journalist",
+   "packed": true,
+   "source": "Female_Adult_15",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "Noa",
+    "נועה"
+   ],
+   "role": [
+    "TV journalist.",
+    "עיתונאית טלוויזיה."
+   ]
+  },
+  "itai": {
+   "sex": "m",
+   "pace": 1.01,
+   "age": "30s",
+   "suits": "head of cyber defence",
+   "packed": true,
+   "source": "Male_Adult_17",
+   "game": "Prime Minister for a Day",
+   "name": [
+    "Itai",
+    "איתי"
+   ],
+   "role": [
+    "Head of cyber defence.",
+    "ראש הגנת הסייבר."
+   ],
+   "cards": false
+  },
+  "nils": {
+   "sex": "m",
+   "pace": 0.86,
+   "age": "about 9",
+   "looks": "short dark hair, blue sweatshirt, jeans",
+   "suits": "curious child, inventor",
+   "packed": true,
+   "child": true,
+   "eyes": 1.3,
+   "legs": 0.84,
+   "source": "Male_Child_01"
+  },
+  "kofi": {
+   "sex": "m",
+   "pace": 0.86,
+   "age": "about 9",
+   "looks": "very short hair, orange shirt, shorts",
+   "suits": "curious child, athlete",
+   "packed": true,
+   "child": true,
+   "eyes": 1.3,
+   "legs": 0.84,
+   "source": "Male_Child_02"
+  },
+  "ingrid": {
+   "sex": "f",
+   "pace": 1.0,
+   "age": "about 9",
+   "looks": "blond pony tail, teal shirt, jeans",
+   "suits": "serious child, collector",
+   "packed": true,
+   "child": true,
+   "eyes": 1.3,
+   "legs": 0.84,
+   "source": "Female_Child_01"
+  },
+  "amina": {
+   "sex": "f",
+   "pace": 1.0,
+   "age": "about 9",
+   "looks": "headscarf, long green dress",
+   "suits": "child with a job to do, messenger",
+   "packed": true,
+   "child": true,
+   "eyes": 1.3,
+   "legs": 0.84,
+   "source": "Female_Child_02"
+  }
+ }
+}

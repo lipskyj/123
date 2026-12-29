@@ -1,0 +1,208 @@
+{
+ "people": [
+  "sam",
+  "leah",
+  "kenji",
+  "maya",
+  "daniel",
+  "priya",
+  "margaret",
+  "michal",
+  "yoav",
+  "ronit",
+  "avi",
+  "orna",
+  "david",
+  "yael",
+  "shira",
+  "moti",
+  "wasim",
+  "gideon",
+  "noa",
+  "itai"
+ ],
+ "shared": [
+  {
+   "id": "body-shirt",
+   "kind": "ready",
+   "figure": "shirt",
+   "name": [
+    "Shirt",
+    "חולצה"
+   ],
+   "role": [
+    "A ready-made person for any game of the series. Can also dance.",
+    "דמות מוכנה לכל משחק בסדרה. יודעת גם לרקוד."
+   ]
+  },
+  {
+   "id": "body-sport",
+   "kind": "ready",
+   "figure": "sport",
+   "name": [
+    "Sporty",
+    "ספורטיבית"
+   ],
+   "role": [
+    "A ready-made person for any game of the series. Can also dance.",
+    "דמות מוכנה לכל משחק בסדרה. יודעת גם לרקוד."
+   ]
+  },
+  {
+   "id": "body-jacket",
+   "kind": "ready",
+   "figure": "jacket",
+   "name": [
+    "Jacket",
+    "ז׳קט"
+   ],
+   "role": [
+    "A ready-made person for any game of the series. Can also dance.",
+    "דמות מוכנה לכל משחק בסדרה. יודעת גם לרקוד."
+   ]
+  },
+  {
+   "id": "body-sweater",
+   "kind": "ready",
+   "figure": "sweater",
+   "name": [
+    "Sweater",
+    "סוודר"
+   ],
+   "role": [
+    "A ready-made person for any game of the series. Can also dance.",
+    "דמות מוכנה לכל משחק בסדרה. יודעת גם לרקוד."
+   ]
+  },
+  {
+   "id": "body-cap",
+   "kind": "ready",
+   "figure": "cap",
+   "name": [
+    "Cap",
+    "כובע"
+   ],
+   "role": [
+    "A ready-made person for any game of the series. Can also dance.",
+    "דמות מוכנה לכל משחק בסדרה. יודעת גם לרקוד."
+   ]
+  },
+  {
+   "id": "body-buns",
+   "kind": "ready",
+   "figure": "buns",
+   "name": [
+    "Buns",
+    "פקעות"
+   ],
+   "role": [
+    "A ready-made person for any game of the series. Can also dance.",
+    "דמות מוכנה לכל משחק בסדרה. יודעת גם לרקוד."
+   ]
+  },
+  {
+   "id": "body-scarf",
+   "kind": "ready",
+   "figure": "scarf",
+   "name": [
+    "Scarf",
+    "צעיף"
+   ],
+   "role": [
+    "A ready-made person for any game of the series. Can also dance.",
+    "דמות מוכנה לכל משחק בסדרה. יודעת גם לרקוד."
+   ]
+  },
+  {
+   "id": "body-suit",
+   "kind": "ready",
+   "figure": "suit",
+   "name": [
+    "Suit",
+    "חליפה"
+   ],
+   "role": [
+    "A ready-made person for any game of the series. Can also dance.",
+    "דמות מוכנה לכל משחק בסדרה. יודעת גם לרקוד."
+   ]
+  },
+  {
+   "id": "body-blazer",
+   "kind": "ready",
+   "figure": "blazer",
+   "name": [
+    "Blazer",
+    "בלייזר"
+   ],
+   "role": [
+    "A ready-made person for any game of the series. Can also dance.",
+    "דמות מוכנה לכל משחק בסדרה. יודעת גם לרקוד."
+   ]
+  },
+  {
+   "id": "body-chef",
+   "kind": "ready",
+   "figure": "chef",
+   "name": [
+    "Chef",
+    "שף"
+   ],
+   "role": [
+    "A ready-made person for any game of the series. Can also dance.",
+    "דמות מוכנה לכל משחק בסדרה. יודעת גם לרקוד."
+   ]
+  },
+  {
+   "id": "body-tie",
+   "kind": "ready",
+   "figure": "tie",
+   "name": [
+    "Tie",
+    "עניבה"
+   ],
+   "role": [
+    "A ready-made person for any game of the series. Can also dance.",
+    "דמות מוכנה לכל משחק בסדרה. יודעת גם לרקוד."
+   ]
+  },
+  {
+   "id": "body-tee",
+   "kind": "ready",
+   "figure": "tee",
+   "name": [
+    "T-shirt",
+    "טי־שירט"
+   ],
+   "role": [
+    "A ready-made person for any game of the series. Can also dance.",
+    "דמות מוכנה לכל משחק בסדרה. יודעת גם לרקוד."
+   ]
+  },
+  {
+   "id": "body-shorts",
+   "kind": "ready",
+   "figure": "shorts",
+   "name": [
+    "Shorts",
+    "מכנסיים קצרים"
+   ],
+   "role": [
+    "A ready-made person for any game of the series. Can also dance.",
+    "דמות מוכנה לכל משחק בסדרה. יודעת גם לרקוד."
+   ]
+  },
+  {
+   "id": "body-teal",
+   "kind": "ready",
+   "figure": "teal",
+   "name": [
+    "Teal",
+    "טורקיז"
+   ],
+   "role": [
+    "A ready-made person for any game of the series. Can also dance.",
+    "דמות מוכנה לכל משחק בסדרה. יודעת גם לרקוד."
+   ]
+  }
+ ]
+}
