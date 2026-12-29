@@ -55,3 +55,4 @@ Serve the repo statically, e.g. `python3 -m http.server 8000`, then open
 - In the cloud container, headless Chromium loads the game with no console errors, but `page.screenshot` hangs (software WebGL + 32 MB splat), even with rAF frozen. Check load + console errors there and report "visuals not verified"; real visual checks need a GPU machine or the user's phone.
 - `games/`: a phone check must play past the opening screen. Prime Minister looked fine on a phone but could not be played there until touch controls were added.
 - `games/rjukan|masada|caesarea` load real faces from `games/shared/cast/`; if it is missing they silently fall back to stand-in bodies.
+- Play tests must click by screen position, never `element.click()`: in Seven Days two buttons shared `id="go"`, the test clicked the hidden one, and real players were stuck. Never reuse an id on two elements that can be on the page together.
