@@ -103,3 +103,14 @@ dialog{max-height:calc(100dvh - 24px);overflow:auto}dialog:has(.guide){max-width
 @keyframes glow{50%{box-shadow:0 0 0 7px rgba(255,196,107,.45)}}.ask.glow{background:var(--flame);color:var(--dark)}#tabs .glow:not(.on){box-shadow:0 0 0 3px var(--flame)}.spot.glow::before{animation:glow 1.1s infinite}.spot.glow span{color:var(--flame)}
 dialog.help{max-width:560px;width:calc(100vw - 24px);margin:auto auto 14px}dialog.help::backdrop{background:rgba(0,0,0,.35)}.hintp .lab0{color:var(--flame);font-weight:700;font-size:17px;margin-bottom:2px}.hintp h2{line-height:1.12;margin-bottom:6px}.hintp .have{background:rgba(246,239,224,.09);border-radius:9px;padding:8px 12px}.hintp ol{list-style:none;margin:14px 0 10px;padding:0;display:grid;gap:8px}.hintp li.open{border-right:4px solid var(--flame);padding:2px 12px 2px 0}.hintp li.open b{color:var(--flame);font-size:17px}.hintp li p{margin:0;font-size:20px;line-height:1.4}.hintp li button,.hintp li.later{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:right;border-radius:10px;padding:9px 14px;min-height:50px;border:2px solid var(--flame)}.hintp li button:hover{background:rgba(255,196,107,.18)}.hintp li.later{border:2px dashed rgba(246,239,224,.22);color:var(--dim)}.hintp li span{font-size:17px;color:var(--dim)}.hintp .free{color:var(--dim);font-size:17px}.guide .tip{background:rgba(255,196,107,.16);border-radius:10px;padding:9px 13px}#tohint{margin:12px 0 2px;min-height:46px;padding-inline:18px}
 #tohint{scroll-margin-bottom:96px}#hint.offer::after{left:auto;right:0}
+
+/* reading the satellite picture: what the shape looks like from above, where north is, where to search */
+.clue .shape{width:58px;height:58px;flex:none;border-radius:7px;box-shadow:0 0 0 2px var(--flame)}
+#area{position:absolute;left:0;top:0;border-radius:50%;border:4px dashed var(--flame);box-shadow:0 0 0 2px rgba(0,0,0,.45),inset 0 0 0 2px rgba(0,0,0,.45);pointer-events:none}
+#north{position:absolute;left:16px;top:70px;pointer-events:none;font:700 16px/1 Assistant;color:#fff;background:rgba(12,16,30,.72);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;align-items:center;gap:5px}
+#north i{width:0;height:0;border:8px solid transparent;border-top:0;border-bottom:14px solid var(--flame)}
+@media(max-width:760px){#north{top:138px;left:12px;font-size:15px;padding:7px 9px}.clue .shape{width:48px;height:48px}}
+#grid{position:absolute;left:0;top:0;display:grid;grid-template:repeat(5,1fr)/repeat(6,1fr);direction:ltr;pointer-events:none;border:1px solid rgba(255,255,255,.55)}
+#grid b{border:1px solid rgba(255,255,255,.38);font:700 19px/1 Assistant;color:#fff;text-shadow:0 0 4px #000,0 0 4px #000,0 1px 8px #000;padding:7px 8px}
+#grid b.on{background:rgba(255,196,90,.2);box-shadow:inset 0 0 0 3px var(--flame)}
+.sq{font-weight:700;color:var(--flame)}
