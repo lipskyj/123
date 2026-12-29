@@ -176,8 +176,8 @@
   "en": "Seven Days to the Seder",
   "qhe": "משפחה שנפרדה ב־1929. תמצאו אותה עד ליל הסדר?",
   "qen": "A family parted in 1929. Can you find them before the Seder?",
-  "she": "קוראים מכתבים ישנים, טסים מעל כדור הארץ, ומחפשים בית אחד בתמונת לוויין אמיתית.",
-  "sen": "Read old letters, fly over the Earth, and look for one house in a real satellite picture.",
+  "she": "קוראים מכתבים ישנים, טסים לארבע ערים, ומחפשים בכל אחת בית אחד בתמונת לוויין אמיתית.",
+  "sen": "Read old letters, fly to four cities, and in each one look for a single house in a real satellite picture.",
   "ghe": "קריאה ביקורתית של מקורות, שילוב רמזים, גאוגרפיה",
   "gen": "Reading sources critically, combining clues, geography",
   "ehe": "לאן טסו קודם, ואילו שני רמזים בחרו כהוכחה.",
@@ -189,10 +189,6 @@
   "side": "right",
   "c": "#1b1a24",
   "pos": "50% 40%",
-  "note": {
-   "he": "פרק ראשון",
-   "en": "First chapter"
-  },
   "text": ""
  }
 ]
