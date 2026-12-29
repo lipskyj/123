@@ -115,3 +115,13 @@ dialog.help{max-width:560px;width:calc(100vw - 24px);margin:auto auto 14px}dialo
 #grid b.on{background:rgba(255,196,90,.2);box-shadow:inset 0 0 0 3px var(--flame)}
 .sq{font-weight:700;color:var(--flame)}
 .feel{margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.25)}.feel p{margin:0 0 6px}.feel .ask{margin:0 0 6px 6px}
+
+/* the people move their hands: a drawn layer exactly over the still */
+#table canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,transform 14s ease-out;transform:scale(1.07);pointer-events:none}#table canvas.on{opacity:1;transform:none}
+.cred{margin-top:16px;font-size:16.5px;color:var(--dim);max-width:46ch}.cred a{color:var(--flame)}
+/* getting to know a community */
+dialog.lore{max-width:980px;width:calc(100vw - 24px);padding:20px 22px}.lo{display:grid;grid-template-columns:320px 1fr;gap:26px}.lop img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;margin-bottom:14px}.lop h2{margin-bottom:8px}.lop p{font-size:18px;line-height:1.45}.lot .lab0{color:var(--dim);font-size:16px;margin-bottom:2px}.cur svg{display:block;width:100%;height:auto}.cur text{fill:var(--ink);font:700 17px Assistant}.cur #ly{fill:var(--flame)}
+.yrs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 12px}.yrs button{border:2px solid rgba(246,239,224,.3);border-radius:10px;padding:7px 6px;min-height:54px;line-height:1.2}.yrs b{display:block;font-size:18px}.yrs span{font-size:16px}.yrs button:hover{border-color:var(--flame)}.yrs .on{background:var(--flame);border-color:var(--flame);color:var(--dark)}
+#ev{min-height:172px}#ev h3{font-size:21px;margin:0 0 4px}#ev i{font:700 15px Assistant;border-radius:20px;padding:2px 10px;margin-right:6px;vertical-align:2px}#ev .in{background:#2f6b4f;color:#fff}#ev .out{background:#9a3a22;color:#fff}#ev p{line-height:1.45;margin-bottom:4px}#ev .alt{padding:8px 0;color:var(--flame);min-height:44px}#ev .alt:disabled{color:var(--dim);text-decoration:none}.lo{margin-bottom:12px}.lo .thk{border-top:1px solid rgba(246,239,224,.2);padding-top:10px;font-size:19px;line-height:1.4}
+.com .lore{padding:8px 0;min-height:44px;color:var(--flame)}#evs{color:var(--dim);margin-top:8px}#evs span{display:inline-block;background:rgba(255,196,107,.16);color:var(--ink);border-radius:20px;padding:3px 12px;margin:4px 0 0 6px}
+@media(max-width:760px){.lo{grid-template-columns:1fr;gap:12px}.lop img{aspect-ratio:2/1;margin-bottom:10px}.cur text{font-size:26px}.yrs{gap:5px}.yrs button{padding:6px 2px}.yrs span{font-size:15px}.cred{font-size:15px;margin-top:10px}#ev{min-height:0}}
