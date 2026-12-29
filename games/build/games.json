@@ -194,47 +194,5 @@
    "en": "First chapter"
   },
   "text": ""
- },
- {
-  "id": "158-lights",
-  "he": "158 אורות",
-  "en": "158 Lights",
-  "qhe": "כל אור הוא 100,000 יהודים. איפה תניחו אותם?",
-  "qen": "Each light is 100,000 Jews. Where will you put them?",
-  "she": "שופכים אורות על גלובוס, רואים אותם עפים למקום האמיתי, וחוזרים אל 1948 ואל 1939.",
-  "sen": "Pour lights on a globe, watch them fly to the truth, and travel back to 1948 and 1939.",
-  "ghe": "חשיבה על מספרים, היסטוריה, סקרנות לקהילות אחרות",
-  "gen": "Thinking with numbers, history, curiosity about other communities",
-  "ehe": "הניחוש מול הנתונים, וההסבר שכתבו לפער הגדול ביותר.",
-  "een": "The guess against the data, and the explanation they wrote for the biggest gap.",
-  "lang": [
-   "he"
-  ],
-  "title": "#title",
-  "side": "right",
-  "c": "#5f2018",
-  "pos": "25% 50%",
-  "text": "R"
- },
- {
-  "id": "minyan",
-  "he": "מניין",
-  "en": "Minyan",
-  "qhe": "מחר תתעוררו בתור מישהו אחר. איך תחלקו עזרה לפני שתדעו מי?",
-  "qen": "Tomorrow you wake up as someone else. How will you share help before you know who?",
-  "she": "תוף הגרלה עם 158 כדורים מחליט מי תהיו, לפי המספרים האמיתיים.",
-  "sen": "A raffle drum with 158 balls decides who you will be, by the real numbers.",
-  "ghe": "הוגנות, הסתברות, מדגם מול שלם",
-  "gen": "Fairness, probability, a sample against the whole",
-  "ehe": "איך חילקו מתנדבים לפני שידעו מי הם, ומה שינו אחרי.",
-  "een": "How they placed volunteers before knowing who they were, and what they changed after.",
-  "lang": [
-   "he"
-  ],
-  "title": "#title",
-  "side": "right",
-  "c": "#2f7f9c",
-  "pos": "20% 50%",
-  "text": "R"
  }
 ]

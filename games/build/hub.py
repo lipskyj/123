@@ -10,8 +10,8 @@ rows=''.join(f'''<li><a href="{g['id']}/" data-g="{g['id']}"><img src="art/{g['i
 page=f'''<!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>מדף המשחקים</title>
-<meta name="description" content="אחד־עשר משחקי למידה בתלת־ממד: מקומות אמיתיים, החלטות קשות ושאלות שאין להן תשובה בספר. חינם, בדפדפן, בלי הרשמה.">
-<meta name="theme-color" content="#0f1420"><meta property="og:type" content="website"><meta property="og:title" content="מדף המשחקים"><meta property="og:description" content="אחד־עשר משחקי למידה. בוחרים שאלה, ונכנסים."><meta property="og:image" content="https://lipskyj.github.io/123/games/art/rjukan-share.jpg"><meta property="og:url" content="https://lipskyj.github.io/123/games/"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="תשעה משחקי למידה בתלת־ממד: מקומות אמיתיים, החלטות קשות ושאלות שאין להן תשובה בספר. חינם, בדפדפן, בלי הרשמה.">
+<meta name="theme-color" content="#0f1420"><meta property="og:type" content="website"><meta property="og:title" content="מדף המשחקים"><meta property="og:description" content="תשעה משחקי למידה. בוחרים שאלה, ונכנסים."><meta property="og:image" content="https://lipskyj.github.io/123/games/art/rjukan-share.jpg"><meta property="og:url" content="https://lipskyj.github.io/123/games/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1420'/%3E%3Cpath d='M12 14h10v36H12zM26 10h12v40H26z' fill='%23ffc94d'/%3E%3Cpath d='M43 15l9-2 6 35-9 2z' fill='%23ef5b45'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="shared/shelf.css"><script>try{{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('shelf.lang');if(l==='en'){{document.documentElement.lang='en';document.documentElement.dir='ltr'}}}}catch(e){{}}</script></head>
 <body>

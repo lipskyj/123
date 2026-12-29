@@ -14,8 +14,6 @@ Live: https://lipskyj.github.io/123/games/
 | [Prime Minister for a Day](pm-for-a-day/) | Civics, competing interests, public responsibility | What made the agenda, who heard it from you first, and which front page you earned. |
 | [What Did Your Words Do?](talk/) | Listening, empathy, open questions | What the student saw in the face, how they explained it, and what they expected from someone new. |
 | [Seven Days to the Seder](seven-days/) | Reading sources critically, combining clues, geography | Where they flew first, and which two clues they chose as proof. |
-| [158 Lights](158-lights/) | Thinking with numbers, history, curiosity about other communities | The guess against the data, and the explanation they wrote for the biggest gap. |
-| [Minyan](minyan/) | Fairness, probability, a sample against the whole | How they placed volunteers before knowing who they were, and what they changed after. |
 
 ## How it is built
 - Static files, no build step to play. Serve the repository (`python3 -m http.server 8000`) and open `/games/`.

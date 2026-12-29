@@ -14,7 +14,7 @@ telling the user to run slash commands. Explain things in plain language.
   - `index.html` — UI, styles, game loop, controls (desktop + touch)
   - `pois.js` — tools, points of interest, "wrong tool" feedback (science must stay accurate)
   - `audio.js` — procedural Web Audio music and SFX (no audio files)
-- `games/` — "The Game Shelf", home page plus 11 learning games (Hebrew first). See `games/README.md`. Texts of the home page live in `games/build/games.json`.
+- `games/` — "The Game Shelf", home page plus 9 learning games (Hebrew first). See `games/README.md`. Texts of the home page live in `games/build/games.json`.
 - `index.html` (root) — "Helios Breach", a single-file WebGL arena shooter (exported from a Claude artifact; ~2.2 MB, self-contained). Served at the GitHub Pages root.
 - `problem-solver/index.html` — older "Educational Problem Solver" React demo (moved from root), unrelated.
 
@@ -53,5 +53,5 @@ Serve the repo statically, e.g. `python3 -m http.server 8000`, then open
 ## Lessons
 <!-- One line each: what went wrong / what to always do. Newest at the bottom. -->
 - In the cloud container, headless Chromium loads the game with no console errors, but `page.screenshot` hangs (software WebGL + 32 MB splat), even with rAF frozen. Check load + console errors there and report "visuals not verified"; real visual checks need a GPU machine or the user's phone.
-- `games/`: a phone check must play past the opening screen. 158 Lights and Prime Minister looked fine on a phone but could not be played there until touch controls and the globe position were fixed.
+- `games/`: a phone check must play past the opening screen. Prime Minister looked fine on a phone but could not be played there until touch controls were added.
 - `games/rjukan|masada|caesarea` load real faces from `games/shared/cast/`; if it is missing they silently fall back to stand-in bodies.
