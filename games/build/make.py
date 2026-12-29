@@ -10,5 +10,5 @@ for g in G:
     if g['id'] in('rjukan','masada','caesarea'): head+='<style>@media(max-width:610px){#cover footer{flex-wrap:wrap;justify-content:center;gap:2px 14px;font-size:12px}#cover footer a,#cover footer span{max-width:none;font-size:10px;text-align:center}#cover footer .country{flex-basis:100%;justify-content:center}}</style>'
     head+=B+'\n'
     i=s.index('</title>')+8; s=s[:i]+'\n'+head+s[i:].lstrip('\n')
-    j=s.rindex('</body>'); s=s[:j]+f'''{A}<script src="../shared/home.js" data-on="{q(g['title'])}" data-side="{g['side']}"></script>{B}\n'''+s[j:]
+    if not g.get('alone'): j=s.rindex('</body>'); s=s[:j]+f'''{A}<script src="../shared/home.js" data-on="{q(g['title'])}" data-side="{g['side']}"></script>{B}\n'''+s[j:]
     open(p,'w',encoding='utf-8').write(s)

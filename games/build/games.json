@@ -189,6 +189,7 @@
   "side": "right",
   "c": "#1b1a24",
   "pos": "50% 40%",
-  "text": ""
+  "text": "",
+  "alone": true
  }
 ]

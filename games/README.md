@@ -20,6 +20,7 @@ Live: https://lipskyj.github.io/123/games/
 - `build/games.json` holds every text of the home page. After a change run `python3 games/build/hub.py` and `python3 games/build/make.py`.
 - `shared/cast/` holds the people used by Rjukan, Masada and Caesarea. The games need it next to them.
 - `ceo-day/js/script.js` holds the written answers used when the game runs outside Claude. Inside Claude the people answer freely.
+- A game marked `"alone": true` in `build/games.json` shows no link back to the other games (Seven Days, by request).
 
 ## Credits
 People: Microsoft Rocketbox (MIT, see `shared/cast/LICENSE-characters.txt`). Some movement data: mocap.cs.cmu.edu, created with funding from NSF EIA-0196217. Fonts: Heebo, Secular One and others under the SIL Open Font License. 3D: three.js (MIT).
