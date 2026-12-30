@@ -4,6 +4,7 @@ import { CITIES, HOME, LOCAL, hour, strips } from './story.js';
 import { COST } from './shared.js';
 import { LORE, curve } from './lore.js';
 import { act } from './hands.js';
+import { Track } from './stats.js';
 import c1 from './c1.js';
 import c2 from './c2.js';
 import c3 from './c3.js';
@@ -231,11 +232,15 @@ const load = E.load().then(() => { E.hide = true; S.ready = true; }).catch(e => 
 // for the maker's page: how players got on. No name and no answers, only time, city, step, hints, mistakes and one optional click. Only on the public page
 const TELL = 'https://script.google.com/macros/s/AKfycbzLNxWm_U15TSk6qQf7HZLkJcduKQ_V0a-DDVAO8UrCy63FZxF4aBqWcsXFWJD03Jx7/exec', told = () => !!TELL && location.hostname === 'lipskyj.github.io';
 let me = null, busy = Date.now();
+// the same few facts, also for the maker's shared page of all games. No name and no answers here either
+const ALL = 'https://script.google.com/macros/s/AKfycbxNyTtEvXNVNfS1FF7OuPQkD-MQgOw7oIq7OJCxPBmU8Z70o1qEeGvKNprXVzXYqt0Z6w/exec'; let seen = null;
+const STEP = { start: 'ההתחלה', land: 'מחפשים את העיר', house: 'מחפשים את הבית', ask: 'שואלים אנשים', prove: 'מוכיחים את הקשר', env: 'ליד הדלת', done: 'הקרוב נמצא' };
+function tally(m) { if (!seen) return; seen.step(m.step === 'end' ? 'הסיום' : m.step === 'start' ? STEP.start : `${m.city + 1} · ${CITIES[CH[m.city].id].city} · ${STEP[m.step]}`); seen.count('קרובים שנמצאו', m.done); seen.count('רמזים', m.hints); seen.count('טעויות', m.wrong); seen.count('סיימו את המשחק', m.step === 'end' ? 1 : 0); if (FEEL[m.feel]) seen.item('איך המשחק: ' + FEEL[m.feel]); }
 function tell(feel) { if (!me) return; try { if (feel) me.feel = feel; localStorage.setItem('seven-days-me', JSON.stringify(me)); const T = S.tries, D = S.done.filter(Boolean), w = step(), sum = k => D.reduce((n, d) => n + (d[k] || 0), 0), live = !['home', 'end'].includes(S.stage);
-  navigator.sendBeacon(TELL, JSON.stringify({ id: me.id, sec: Math.round(me.sec), city: S.ch, step: S.stage === 'end' || S.fin ? 'end' : S.stage === 'home' ? 'done' : S.stage === 'intro' || S.stage === 'title' ? 'start' : ['land', 'house', 'prove', 'env'].includes(w) ? w : 'ask', done: D.length, hints: sum('hints') + (live ? T.filter(t => t.hint).length : 0), wrong: sum('slips') + (live ? T.filter(t => t.early || t.ok === false || t.miss).length : 0), feel: me.feel || '' })); } catch {} }
+  const m = { id: me.id, sec: Math.round(me.sec), city: S.ch, step: S.stage === 'end' || S.fin ? 'end' : S.stage === 'home' ? 'done' : S.stage === 'intro' || S.stage === 'title' ? 'start' : ['land', 'house', 'prove', 'env'].includes(w) ? w : 'ask', done: D.length, hints: sum('hints') + (live ? T.filter(t => t.hint).length : 0), wrong: sum('slips') + (live ? T.filter(t => t.early || t.ok === false || t.miss).length : 0), feel: me.feel || '' }; tally(m); navigator.sendBeacon(TELL, JSON.stringify(m)); } catch {} }
 function started() { if (!told() || me) return; try { me = JSON.parse(localStorage.getItem('seven-days-me')); } catch {} me ||= { id: Array.from(crypto.getRandomValues(new Uint8Array(12)), n => (n % 36).toString(36)).join(''), sec: 0 }; busy = Date.now(); tell();
   for (const k of ['pointerdown', 'keydown', 'pointermove', 'wheel']) addEventListener(k, () => { busy = Date.now(); }, { passive: true, capture: true });
-  setInterval(() => { if (!document.hidden && Date.now() - busy < 120000) me.sec += 5; }, 5000); setInterval(() => { if (!document.hidden && Date.now() - busy < 120000) tell(); }, 120000); document.addEventListener('visibilitychange', () => { if (document.hidden) tell(); }); }
+  setInterval(() => { if (!document.hidden && Date.now() - busy < 120000) me.sec += 5; }, 5000); setInterval(() => { if (!document.hidden && Date.now() - busy < 120000) tell(); }, 120000); document.addEventListener('visibilitychange', () => { if (document.hidden) tell(); }); try { seen = Track({ url: ALL, page: 'seven-days', title: 'שבעה ימים לסדר' }); tell(); } catch {} }
 const FEEL = { fun: 'כיף', interesting: 'מעניין', easy: 'קל מדי', hard: 'קשה מדי', lost: 'לא הבנתי מה לעשות' };
 const feel = () => me && !me.feel ? `<div class="feel"><p>איך המשחק עד עכשיו? לא חייבים לענות.</p>${Object.entries(FEEL).map(([k, t]) => `<button class="ask" type="button" data-feel="${k}">${t}</button>`).join('')}</div>` : '';
 document.addEventListener('click', e => { const b = e.target.closest('[data-feel]'); if (b) { tell(b.dataset.feel); b.closest('.feel').innerHTML = '<p>תודה!</p>'; } });
