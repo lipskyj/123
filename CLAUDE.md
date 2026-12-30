@@ -15,6 +15,7 @@ telling the user to run slash commands. Explain things in plain language.
   - `pois.js` — tools, points of interest, "wrong tool" feedback (science must stay accurate)
   - `audio.js` — procedural Web Audio music and SFX (no audio files)
 - `games/` — "The Game Shelf", home page plus 9 learning games (Hebrew first). See `games/README.md`. Texts of the home page live in `games/build/games.json`.
+- `matay-ragil/` — "מתי זה נהיה רגיל?", a stand-alone Hebrew football game about how racism becomes normal. Not on the shelf. `game.js` is bundled from the project files (who-else-saw/pitch/src); `?lite` forces the light phone version, `?full` the full one.
 - `index.html` (root) — "Helios Breach", a single-file WebGL arena shooter (exported from a Claude artifact; ~2.2 MB, self-contained). Served at the GitHub Pages root.
 - `problem-solver/index.html` — older "Educational Problem Solver" React demo (moved from root), unrelated.
 
