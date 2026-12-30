@@ -57,3 +57,4 @@ Serve the repo statically, e.g. `python3 -m http.server 8000`, then open
 - `games/`: a phone check must play past the opening screen. Prime Minister looked fine on a phone but could not be played there until touch controls were added.
 - `games/rjukan|masada|caesarea` load real faces from `games/shared/cast/`; if it is missing they silently fall back to stand-in bodies.
 - Play tests must click by screen position, never `element.click()`: in Seven Days two buttons shared `id="go"`, the test clicked the hidden one, and real players were stuck. Never reuse an id on two elements that can be on the page together.
+- A hidden title screen can still catch taps: in `matay-ragil` the invisible start button lay over the answers on phones. When a screen fades out, take pointer events off its buttons too, and test the last page on a phone by position.
