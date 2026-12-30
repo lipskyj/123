@@ -21,6 +21,7 @@ Live: https://lipskyj.github.io/123/games/
 - `shared/cast/` holds the people used by Rjukan, Masada and Caesarea. The games need it next to them.
 - `ceo-day/js/script.js` holds the written answers used when the game runs outside Claude. Inside Claude the people answer freely.
 - A game marked `"alone": true` in `build/games.json` shows no link back to the other games (Seven Days, by request).
+- `shared/count.js` counts visits and playing time for the maker's stats page, with no names, and tells players so on the opening screen. It uses the `id` and `he` name from `build/games.json`. Seven Days has its own copy, because it also reports steps. To leave your own visits out, open a game once with `?nostats=1`.
 
 ## Credits
 People: Microsoft Rocketbox (MIT, see `shared/cast/LICENSE-characters.txt`). Some movement data: mocap.cs.cmu.edu, created with funding from NSF EIA-0196217. Fonts: Heebo, Secular One and others under the SIL Open Font License. 3D: three.js (MIT).
