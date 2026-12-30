@@ -39,3 +39,4 @@ body.q #ask{top:7%}body.q #feel{top:auto;bottom:8%}
 .coach{z-index:2!important;pointer-events:none}@media(max-height:560px),(max-width:700px){.coach:not(.k){display:none}}
 @media(max-width:700px) and (orientation:portrait){#slide{bottom:13%}.lab #next{left:4%;right:4%;bottom:4%}}
 #title.off,#title.off *{pointer-events:none!important}#title.off{visibility:hidden;transition:opacity .8s,visibility 0s .8s}
+@media(max-height:560px) and (orientation:landscape){.lab #cap{top:1.5%;font-size:19px}}
