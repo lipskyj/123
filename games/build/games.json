@@ -84,6 +84,28 @@
   "text": ""
  },
  {
+  "id": "1881",
+  "he": "1881 · יצחק באודסה, באנגלית",
+  "en": "1881 · Go Forth",
+  "qhe": "צעיר יהודי יוצא לדרך. האם העיר הגדולה תהיה לו לבית?",
+  "qen": "A young Jew sets out for the big city. Will it ever feel like home?",
+  "she": "אורזים מזוודה, מטיילים באודסה, פוגשים אנשים, קוראים מכתבים וטקסטים מהתקופה, ועוזרים ליצחק לבחור את דרכו.",
+  "sen": "Pack a suitcase, walk through Odessa, meet people, read letters and texts of the time, and help Yitzhak choose his path.",
+  "ghe": "חשיבה היסטורית, הבנת נקודות מבט, זהות ושייכות",
+  "gen": "Historical thinking, seeing other points of view, identity and belonging",
+  "ehe": "איך התלמיד מזיז את מד השייכות אחרי כל תחנה, ואיך הוא ממיין את היתרונות והחסרונות של כל דרך.",
+  "een": "How the student moves the belonging meter after each stop, and how they sort the pros and cons of each path.",
+  "lang": [
+   "en"
+  ],
+  "title": "body.opening",
+  "side": "left",
+  "c": "#1b2f55",
+  "pos": "65% 50%",
+  "text": "",
+  "page": "game.html"
+ },
+ {
   "id": "ceo-day",
   "he": "מנכ״ל ליום אחד",
   "en": "CEO for a Day",

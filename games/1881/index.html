@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yitzhak in Odessa · 1881</title>
+<!--shelf--><meta name="description" content="צעיר יהודי יוצא לדרך. האם העיר הגדולה תהיה לו לבית? אורזים מזוודה, מטיילים באודסה, פוגשים אנשים, קוראים מכתבים וטקסטים מהתקופה, ועוזרים ליצחק לבחור את דרכו."><meta name="theme-color" content="#1b2f55"><meta property="og:type" content="website"><meta property="og:title" content="1881 · יצחק באודסה, באנגלית"><meta property="og:description" content="צעיר יהודי יוצא לדרך. האם העיר הגדולה תהיה לו לבית?"><meta property="og:image" content="https://lipskyj.github.io/123/games/art/1881-share.jpg"><meta property="og:url" content="https://lipskyj.github.io/123/games/1881/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2f55'/%3E%3Cpath d='M22 16l28 16-28 16z' fill='%23ffd257'/%3E%3C/svg%3E"><!--/shelf-->
+<style>
+  html,body{margin:0;height:100%;background:#0d1c30;color:#efe3cc;font-family:"Frank Ruhl Libre",David,"Times New Roman",serif}
+  #ld{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-size:22px}
+  #ld small{font-size:14px;opacity:.75}
+  #bar{width:min(320px,70vw);height:4px;border-radius:2px;background:rgba(239,227,204,.18);overflow:hidden}
+  #bar i{display:block;height:100%;width:0;background:#d9a441;transition:width .2s}
+
+  html,body{background:#102440}#ld{background:linear-gradient(rgba(16,20,48,.35),rgba(16,20,48,.72)),url(images/title.jpg) 60% 50%/cover;font-size:64px;font-weight:900;color:#fff4da;text-shadow:0 4px 40px rgba(12,10,30,.8)}#ld small{font-size:17px;font-weight:400;opacity:1}#bar{height:5px;background:rgba(255,240,205,.25);overflow:visible}#bar i{background:linear-gradient(90deg,#b8661c,#f2bd62);box-shadow:0 0 18px rgba(255,190,96,.8)}</style>
+</head>
+<body>
+<div id="ld">Odessa · 1881<div id="bar"><i></i></div><small id="msg">Loading the game…</small></div>
+<script>
+/* The game is game.html; its pictures live in images/. This page brings both together and shows the game. */
+(function(){
+  var SLOTS = [["bgb64", "images/bgb64.jpg"], ["bld_tavern", "images/bld_tavern.webp"], ["bld_post_left", "images/bld_post_left.webp"], ["bld_post_right", "images/bld_post_right.webp"], ["bld_post_back", "images/bld_post_back.webp"], ["bld_library", "images/bld_library.webp"], ["bld_univ", "images/bld_univ.webp"], ["bld_post", "images/bld_post.webp"], ["bld_lodging", "images/bld_lodging.webp"], ["pano_lodging", "images/pano_lodging.jpg"], ["pano_university", "images/pano_university.jpg"], ["pano_tavern", "images/pano_tavern.jpg"], ["pano_post", "images/pano_post.jpg"], ["pano_univ", "images/pano_univ.jpg"], ["notice64", "images/notice64.jpg"], ["spr_face", "images/spr_face.jpg"], ["ending_img1", "images/ending_img1.jpg"], ["feel_sad", "images/feel_sad.jpg"], ["feel_happy", "images/feel_happy.jpg"], ["feel_wary", "images/feel_wary.jpg"], ["feel_upset", "images/feel_upset.jpg"], ["feel_content", "images/feel_content.jpg"], ["feel_longing", "images/feel_longing.jpg"], ["feel_worried", "images/feel_worried.jpg"], ["letter_america", "images/letter_america.jpg"], ["letter_palestine", "images/letter_palestine.jpg"], ["letter_mother", "images/letter_mother.jpg"], ["feel_confused", "images/feel_confused.jpg"], ["feel_anxious", "images/feel_anxious.jpg"], ["ending_img2", "images/ending_img2.jpg"], ["room_pic", "images/room_pic.jpg"], ["vbg64", "images/vbg64.jpg"], ["vbld_church", "images/vbld_church.webp"], ["vbld_hut", "images/vbld_hut.webp"], ["vbld_izba", "images/vbld_izba.webp"], ["vbld_cottage", "images/vbld_cottage.webp"], ["vbld_hut0", "images/vbld_hut0.webp"], ["vbld_house1", "images/vbld_house1.webp"], ["vbld_house2", "images/vbld_house2.webp"], ["vbld_house3", "images/vbld_house3.webp"], ["vbld_house4", "images/vbld_house4.webp"], ["vbld_house5", "images/vbld_house5.webp"], ["vbld_house6", "images/vbld_house6.webp"], ["spr_peasant", "images/spr_peasant.webp"], ["spr_bucket", "images/spr_bucket.webp"], ["spr_group", "images/spr_group.webp"], ["spr_isaac", "images/spr_isaac.jpg"]];
+  var bar = document.querySelector('#bar i'), msg = document.getElementById('msg'), done = 0, total = SLOTS.length + 1;
+  function tick(){ done++; bar.style.width = Math.round(done / total * 100) + '%'; }
+  function fail(e){ msg.textContent = 'The game did not load. Open it from its website, and make sure the images, audio and videos folders were uploaded together with index.html.'; console.error(e); }
+  function b64(url){
+    return fetch(url).then(function(r){ if (!r.ok) throw new Error(url + ' ' + r.status); return r.blob(); })
+      .then(function(blob){ return new Promise(function(res, rej){ var fr = new FileReader(); fr.onload = function(){ res(String(fr.result).split(',')[1] || ''); }; fr.onerror = rej; fr.readAsDataURL(blob); }); })
+      .then(function(x){ tick(); return x; });
+  }
+  var page = fetch('game.html').then(function(r){ if (!r.ok) throw new Error('game.html ' + r.status); return r.text(); }).then(function(t){ tick(); return t; });
+  /* a few at a time, so a slow school network is not flooded */
+  var out = {}, i = 0;
+  function worker(){ if (i >= SLOTS.length) return Promise.resolve(); var s = SLOTS[i++]; return b64(s[1]).then(function(x){ out[s[0]] = x; return worker(); }); }
+  var pics = Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
+  Promise.all([page, pics]).then(function(r){
+    var html = r[0];
+    SLOTS.forEach(function(s){ var empty = '<script id="' + s[0] + '" type="text/plain"><\/script>'; html = html.split(empty).join('<script id="' + s[0] + '" type="text/plain">' + out[s[0]] + '<\/script>'); });
+    document.open(); document.write(html); document.close();
+  }).catch(fail);
+})();
+</script>
+</body>
+</html>
